@@ -16,7 +16,20 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(248, 246, 241, .58), rgba(248, 246, 241, .58)),
+    url("assets/water-lilies-monet.jpg");
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.65;
+}
 a { color: inherit; }
 .site-header { min-height: 78px; padding: 0 7vw; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e1e4dc; }
 .wordmark { font: 600 1.45rem var(--serif); text-decoration: none; letter-spacing: -.08em; }
@@ -48,10 +61,10 @@ h1 span { color: var(--purple); font-style: italic; font-size: .8em; }
 .intro { text-align: center; max-width: 900px; margin: 0 auto; }
 h2 { font: 500 clamp(2.4rem, 5vw, 4.2rem)/1.1 var(--serif); letter-spacing: -.04em; margin-bottom: 1.3rem; }
 .intro-note { max-width: 470px; margin: 0 auto; color: var(--muted); }
-.weekend { background: #eef0eb; }
+.weekend { background: rgba(238, 240, 235, .72); }
 .section-heading { text-align: center; margin-bottom: 3rem; }
 .event-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.event-card { padding: 2rem 1.5rem; background: var(--paper); min-height: 240px; }
+.event-card { padding: 2rem 1.5rem; background: rgba(248, 246, 241, .88); min-height: 240px; }
 .featured-card { background: var(--green); color: white; transform: translateY(-.7rem); }
 .event-day { font-size: .62rem; letter-spacing: .13em; color: var(--purple); font-weight: 600; }
 .featured-card .event-day { color: var(--light-blue); }
@@ -67,13 +80,13 @@ h3 { font: 500 1.65rem var(--serif); margin-bottom: .3rem; }
 .stay { display: grid; grid-template-columns: 1.2fr .8fr; gap: 8vw; align-items: center; }
 .stay-copy > p:not(.eyebrow) { color: var(--muted); max-width: 470px; }
 .text-link { display: inline-block; margin-top: 1rem; padding-bottom: .25rem; border-bottom: 1px solid var(--purple); text-decoration: none; font-size: .8rem; }
-.stay-note { background: var(--sage); padding: 2rem; max-width: 330px; }
+.stay-note { background: rgba(230, 233, 225, .88); padding: 2rem; max-width: 330px; }
 .note-mark { color: var(--purple); font-size: 1.5rem; }
 .stay-note p { margin: 1rem 0 0; font: 1.15rem/1.5 var(--serif); }
-.page-next { padding: 5rem 13vw; background: var(--blue-wash); }
+.page-next { padding: 5rem 13vw; background: rgba(230, 235, 242, .86); }
 .page-next h2 { margin-bottom: .7rem; }
-.travel-content { background: #eef0eb; padding: 5rem 13vw; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.travel-card { padding: clamp(1.5rem, 4vw, 3rem); background: var(--paper); }
+.travel-content { background: rgba(238, 240, 235, .72); padding: 5rem 13vw; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.travel-card { padding: clamp(1.5rem, 4vw, 3rem); background: rgba(248, 246, 241, .9); }
 .travel-card h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
 .travel-card p:not(.eyebrow) { color: var(--muted); }
 .travel-card strong { color: var(--ink); }
@@ -83,11 +96,11 @@ h3 { font: 500 1.65rem var(--serif); margin-bottom: .3rem; }
 .travel-card-highlight .text-link { border-color: var(--light-blue); }
 .rsvp-hero { padding-bottom: 7rem; }
 .rsvp-hero .button { margin-top: 1rem; }
-.rsvp-help { padding: 5rem 13vw; background: var(--sage); }
+.rsvp-help { padding: 5rem 13vw; background: rgba(230, 233, 225, .9); }
 .rsvp-help h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .rsvp-help p:last-child { color: var(--muted); max-width: 500px; margin-bottom: 0; }
 .rsvp-app { padding: 0 13vw 6rem; }
-.rsvp-form-panel { max-width: 760px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem); background: #eef0eb; }
+.rsvp-form-panel { max-width: 760px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem); background: rgba(238, 240, 235, .9); }
 .rsvp-form-panel h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .guest-search-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: end; }
 .guest-search-form label, .guest-response-card label { display: grid; gap: .4rem; color: var(--ink); font-size: .76rem; font-weight: 600; }
@@ -96,7 +109,7 @@ h3 { font: 500 1.65rem var(--serif); margin-bottom: .3rem; }
 .guest-search-form .button { min-height: 46px; border: 0; cursor: pointer; white-space: nowrap; font-family: inherit; }
 .form-message { min-height: 1.5em; margin: 1rem 0 0; color: var(--muted); font-size: .82rem; }
 .household-results { max-width: 760px; margin: 1rem auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-.household-choice { padding: 1.5rem; background: var(--sage); }
+.household-choice { padding: 1.5rem; background: rgba(230, 233, 225, .9); }
 .household-choice h3 { font-size: 1.35rem; }
 .household-choice p, .form-intro { color: var(--muted); font-size: .82rem; }
 .text-button { border: 0; border-bottom: 1px solid var(--purple); background: none; padding: .35rem 0; color: var(--ink); font: 600 .76rem var(--sans); cursor: pointer; }
@@ -107,13 +120,14 @@ h3 { font: 500 1.65rem var(--serif); margin-bottom: .3rem; }
 .guest-response-card label:last-child { grid-column: 1 / -1; }
 .guest-response-form > .button { width: fit-content; border: 0; cursor: pointer; font: 500 .76rem var(--sans); }
 .guest-response-form > .button:disabled { opacity: .65; cursor: default; }
-.closing { padding: 5rem 1rem; text-align: center; background: var(--blue-wash); }
+.closing { padding: 5rem 1rem; text-align: center; background: rgba(230, 235, 242, .9); }
 .closing h2 { margin-bottom: .5rem; }
 .closing > p:last-child { color: var(--muted); font: italic 1.1rem var(--serif); margin: 0; }
 footer { padding: 1.5rem 7vw; display: flex; justify-content: space-between; color: var(--muted); font-size: .68rem; letter-spacing: .06em; }
 footer a { text-decoration: none; }
 
 @media (max-width: 700px) {
+  body { background-attachment: scroll; }
   .site-header { padding: 0 6vw; min-height: 68px; }
   .site-header { align-items: flex-start; padding-top: 1rem; padding-bottom: 1rem; gap: 1rem; }
   nav { justify-content: flex-end; flex-wrap: wrap; gap: .55rem 1rem; font-size: .68rem; max-width: 78%; }
