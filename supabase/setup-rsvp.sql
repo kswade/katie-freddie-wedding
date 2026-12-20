@@ -40,6 +40,10 @@ revoke all privileges on table public.households from anon, authenticated;
 revoke all privileges on table public.guests from anon, authenticated;
 revoke all privileges on table public.rsvp from anon, authenticated;
 
+-- PostgreSQL does not allow CREATE OR REPLACE to change a table-returning
+-- function's output columns, so remove the previous lookup signature first.
+drop function if exists public.lookup_wedding_household(text, text);
+
 create or replace function public.lookup_wedding_household(
   p_first_name text,
   p_last_name text
@@ -53,6 +57,7 @@ returns table (
   last_name character varying,
   prefix character varying,
   suffix character varying,
+  rehearsal_invite boolean,
   household_nickname character varying,
   household_last_name character varying
 )
@@ -81,6 +86,7 @@ as $function$
     member.last_name,
     member.prefix,
     member.suffix,
+    member.rehearsal_invite,
     home.household_nickname,
     home.household_last_name
   from matching_guests as matched
@@ -170,6 +176,19 @@ begin
     )
   ) then
     raise exception 'One or more guests do not belong to this invitation.';
+  end if;
+
+  if exists (
+    select 1
+    from jsonb_array_elements(p_answers) as answer(value)
+    join public.guests as guest
+      on guest.guest_id = (answer.value ->> 'guest_id')::bigint
+    where (guest.rehearsal_invite is true
+           and jsonb_typeof(answer.value -> 'rehearsal_rsvp') is distinct from 'boolean')
+       or (guest.rehearsal_invite is not true
+           and jsonb_typeof(answer.value -> 'rehearsal_rsvp') is distinct from 'null')
+  ) then
+    raise exception 'Rehearsal responses must match each guest invitation.';
   end if;
 
   insert into public.rsvp (

@@ -22,4 +22,4 @@ You can add a custom domain later from the same Pages settings screen.
 
 The browser client uses the project's publishable key in `supabase-config.js`. Publishable keys are public by design; never add a Supabase secret or `service_role` key to this site.
 
-Before publishing the RSVP form, run `supabase/setup-rsvp.sql` in the Supabase SQL Editor. It enables RLS, keeps direct table access closed to browser roles, and adds two public functions: one exact-name household lookup and one household RSVP submission. The submission function inserts or updates one RSVP row per guest.
+Run `supabase/setup-rsvp.sql` in the Supabase SQL Editor after changes to the RSVP database functions. It enables RLS, keeps direct table access closed to browser roles, and adds two public functions: one exact-name household lookup and one household RSVP submission. The lookup expects `guests.rehearsal_invite` to be a boolean. The form shows a rehearsal response only for guests where it is true. The submission function inserts or updates one RSVP row per guest.

@@ -87,7 +87,7 @@ function openGroup(group) {
   const panel = makeElement("section", "rsvp-form-panel guest-response-panel");
   panel.append(makeElement("p", "eyebrow", "REPLY FOR EACH GUEST"));
   panel.append(makeElement("h2", "", group.household_nickname || group.household_last_name || "Your household"));
-  panel.append(makeElement("p", "form-intro", "Please choose a response for each guest. Rehearsal dinner responses can be left blank if that event doesn’t apply to you."));
+  panel.append(makeElement("p", "form-intro", "Please choose a response for each guest. The rehearsal dinner question appears only for guests invited to that event."));
 
   const form = makeElement("form", "guest-response-form");
   for (const guest of group.guests) {
@@ -98,9 +98,12 @@ function openGroup(group) {
     const weddingSelect = makeResponseSelect("wedding_rsvp", true);
     weddingLabel.append(weddingSelect);
 
-    const rehearsalLabel = makeElement("label", "", "Rehearsal dinner (if invited)");
-    const rehearsalSelect = makeResponseSelect("rehearsal_rsvp", false);
-    rehearsalLabel.append(rehearsalSelect);
+    let rehearsalLabel;
+    if (guest.rehearsal_invite) {
+      rehearsalLabel = makeElement("label", "", "Rehearsal dinner");
+      const rehearsalSelect = makeResponseSelect("rehearsal_rsvp", true);
+      rehearsalLabel.append(rehearsalSelect);
+    }
 
     const dietaryLabel = makeElement("label", "", "Dietary restrictions");
     const dietaryInput = document.createElement("textarea");
@@ -110,7 +113,9 @@ function openGroup(group) {
     dietaryInput.placeholder = "Optional";
     dietaryLabel.append(dietaryInput);
 
-    guestCard.append(legend, weddingLabel, rehearsalLabel, dietaryLabel);
+    guestCard.append(legend, weddingLabel);
+    if (rehearsalLabel) guestCard.append(rehearsalLabel);
+    guestCard.append(dietaryLabel);
     form.append(guestCard);
   }
 
@@ -130,7 +135,7 @@ function openGroup(group) {
     const answers = answerCards.map((card, index) => {
       const guest = group.guests[index];
       const wedding = card.querySelector('[name="wedding_rsvp"]').value;
-      const rehearsal = card.querySelector('[name="rehearsal_rsvp"]').value;
+      const rehearsal = card.querySelector('[name="rehearsal_rsvp"]')?.value ?? "";
       return {
         guest_id: guest.guest_id,
         wedding_rsvp: wedding === "true",
