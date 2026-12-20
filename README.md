@@ -5,6 +5,7 @@ A small static wedding website designed for GitHub Pages. The site has three pag
 - `index.html` — Wedding Weekend schedule
 - `travel-accommodations.html` — travel and places to stay
 - `rsvp.html` — RSVP information and form link
+- `supabase-config.js` and `supabase-client.js` — browser-safe Supabase client setup
 
 Edit the relevant HTML page to add your dates, venues, travel details, and RSVP link. Adjust colors and layout in `styles.css`.
 
@@ -16,3 +17,9 @@ Edit the relevant HTML page to add your dates, venues, travel details, and RSVP 
 4. Save and open the published URL shown on the Pages settings screen.
 
 You can add a custom domain later from the same Pages settings screen.
+
+## Supabase RSVP
+
+The browser client uses the project's publishable key in `supabase-config.js`. Publishable keys are public by design; never add a Supabase secret or `service_role` key to this site.
+
+Before publishing the RSVP form, run `supabase/setup-rsvp.sql` in the Supabase SQL Editor. It enables RLS, keeps direct table access closed to browser roles, and adds two public functions: one exact-name household lookup and one household RSVP submission. The submission function inserts or updates one RSVP row per guest.

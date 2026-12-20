@@ -25,8 +25,21 @@
       <section class="page-hero rsvp-hero">
         <p class="eyebrow">KINDLY REPLY BY [DATE]</p>
         <h1>Will you<br /><span>join us?</span></h1>
-        <p class="page-lede">We’d love to celebrate together. Please reply for everyone in your invitation by [RSVP deadline].</p>
-        <a class="button" href="[PASTE RSVP FORM LINK HERE]">Reply to the invitation <span aria-hidden="true">↗</span></a>
+        <p class="page-lede">We’d love to celebrate together. Enter your first and last name to find your household and reply for each guest.</p>
+      </section>
+      <section class="rsvp-app" aria-labelledby="rsvp-form-heading">
+        <div class="rsvp-form-panel">
+          <p class="eyebrow">YOUR INVITATION</p>
+          <h2 id="rsvp-form-heading">Find your household</h2>
+          <form id="guest-search" class="guest-search-form">
+            <label>First name <input name="first_name" autocomplete="given-name" required maxlength="100" /></label>
+            <label>Last name <input name="last_name" autocomplete="family-name" required maxlength="100" /></label>
+            <button class="button" type="submit">Find invitation <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="form-message" id="search-message" role="status" aria-live="polite"></p>
+        </div>
+        <div id="household-results" class="household-results" aria-live="polite"></div>
+        <div id="rsvp-editor" class="rsvp-editor"></div>
       </section>
       <section class="rsvp-help">
         <p class="eyebrow">A QUICK NOTE</p>
@@ -35,5 +48,6 @@
       </section>
     </main>
     <footer><span>Katie &amp; Freddie</span><a href="index.html">Wedding Weekend →</a></footer>
+    <script type="module" src="rsvp.js"></script>
   </body>
 </html>

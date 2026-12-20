@@ -1,0 +1,177 @@
+import { supabase } from "./supabase-client.js";
+
+const searchForm = document.querySelector("#guest-search");
+const searchMessage = document.querySelector("#search-message");
+const householdResults = document.querySelector("#household-results");
+const rsvpEditor = document.querySelector("#rsvp-editor");
+
+let currentGroups = [];
+
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function displayName(guest) {
+  return [guest.prefix, guest.first_name, guest.middle_name, guest.last_name, guest.suffix]
+    .filter((part) => part && part.trim())
+    .join(" ");
+}
+
+function groupGuests(rows) {
+  const groups = new Map();
+  for (const row of rows) {
+    if (!groups.has(row.match_key)) {
+      groups.set(row.match_key, {
+        match_key: row.match_key,
+        household_id: row.household_id,
+        household_nickname: row.household_nickname,
+        household_last_name: row.household_last_name,
+        envelope_names: row.envelope_names,
+        guests: [],
+      });
+    }
+    groups.get(row.match_key).guests.push(row);
+  }
+  return [...groups.values()];
+}
+
+searchForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  householdResults.replaceChildren();
+  rsvpEditor.replaceChildren();
+  searchMessage.textContent = "Looking for your invitation…";
+
+  const formData = new FormData(searchForm);
+  const { data, error } = await supabase.rpc("lookup_wedding_household", {
+    p_first_name: formData.get("first_name").trim(),
+    p_last_name: formData.get("last_name").trim(),
+  });
+
+  if (error) {
+    searchMessage.textContent = "We couldn’t look up that invitation right now. Please try again in a moment.";
+    console.error("Household lookup failed", error);
+    return;
+  }
+
+  currentGroups = groupGuests(data ?? []);
+  if (currentGroups.length === 0) {
+    searchMessage.textContent = "We couldn’t find an invitation with that name. Check the spelling or contact us for help.";
+    return;
+  }
+
+  searchMessage.textContent = "Select your invitation to continue.";
+  if (currentGroups.length === 1) {
+    openGroup(currentGroups[0]);
+    return;
+  }
+
+  for (const group of currentGroups) {
+    const card = makeElement("article", "household-choice");
+    const heading = group.household_nickname || group.household_last_name || "Household invitation";
+    card.append(makeElement("h3", "", heading));
+    card.append(makeElement("p", "", group.guests.map(displayName).join(" · ")));
+    const choose = makeElement("button", "text-button", "This is my invitation →");
+    choose.type = "button";
+    choose.addEventListener("click", () => openGroup(group));
+    card.append(choose);
+    householdResults.append(card);
+  }
+});
+
+function openGroup(group) {
+  householdResults.replaceChildren();
+  rsvpEditor.replaceChildren();
+  const panel = makeElement("section", "rsvp-form-panel guest-response-panel");
+  panel.append(makeElement("p", "eyebrow", "REPLY FOR EACH GUEST"));
+  panel.append(makeElement("h2", "", group.household_nickname || group.household_last_name || "Your household"));
+  panel.append(makeElement("p", "form-intro", "Please choose a response for each guest. Rehearsal dinner responses can be left blank if that event doesn’t apply to you."));
+
+  const form = makeElement("form", "guest-response-form");
+  for (const guest of group.guests) {
+    const guestCard = makeElement("fieldset", "guest-response-card");
+    const legend = makeElement("legend", "", displayName(guest));
+
+    const weddingLabel = makeElement("label", "", "Wedding celebration");
+    const weddingSelect = makeResponseSelect("wedding_rsvp", true);
+    weddingLabel.append(weddingSelect);
+
+    const rehearsalLabel = makeElement("label", "", "Rehearsal dinner (if invited)");
+    const rehearsalSelect = makeResponseSelect("rehearsal_rsvp", false);
+    rehearsalLabel.append(rehearsalSelect);
+
+    const dietaryLabel = makeElement("label", "", "Dietary restrictions");
+    const dietaryInput = document.createElement("textarea");
+    dietaryInput.name = "dietary_restriction";
+    dietaryInput.rows = 2;
+    dietaryInput.maxLength = 500;
+    dietaryInput.placeholder = "Optional";
+    dietaryLabel.append(dietaryInput);
+
+    guestCard.append(legend, weddingLabel, rehearsalLabel, dietaryLabel);
+    form.append(guestCard);
+  }
+
+  const message = makeElement("p", "form-message");
+  message.setAttribute("role", "status");
+  message.setAttribute("aria-live", "polite");
+  const submit = makeElement("button", "button", "Submit household RSVP →");
+  submit.type = "submit";
+  form.append(message, submit);
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    message.textContent = "Saving your responses…";
+    submit.disabled = true;
+
+    const answerCards = [...form.querySelectorAll(".guest-response-card")];
+    const answers = answerCards.map((card, index) => {
+      const guest = group.guests[index];
+      const wedding = card.querySelector('[name="wedding_rsvp"]').value;
+      const rehearsal = card.querySelector('[name="rehearsal_rsvp"]').value;
+      return {
+        guest_id: guest.guest_id,
+        wedding_rsvp: wedding === "true",
+        rehearsal_rsvp: rehearsal === "" ? null : rehearsal === "true",
+        dietary_restriction: card.querySelector('[name="dietary_restriction"]').value.trim() || null,
+      };
+    });
+
+    const { error } = await supabase.rpc("submit_household_rsvp", {
+      p_household_id: group.household_id,
+      p_answers: answers,
+    });
+
+    if (error) {
+      message.textContent = "We couldn’t save your RSVP. Please try again or contact us for help.";
+      console.error("RSVP submission failed", error);
+      submit.disabled = false;
+      return;
+    }
+
+    message.textContent = "Thank you! Your household RSVP has been saved.";
+    form.querySelectorAll("input, select, textarea, button").forEach((control) => { control.disabled = true; });
+  });
+
+  panel.append(form);
+  rsvpEditor.append(panel);
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function makeResponseSelect(name, required) {
+  const select = document.createElement("select");
+  select.name = name;
+  select.required = required;
+  const choices = required
+    ? [["", "Select a response"], ["true", "Joyfully accepts"], ["false", "Unable to attend"]]
+    : [["", "No response / not invited"], ["true", "Joyfully accepts"], ["false", "Unable to attend"]];
+  for (const [value, label] of choices) {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    select.append(option);
+  }
+  return select;
+}
