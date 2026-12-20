@@ -1,3 +1,3 @@
 # Background artwork
 
-Claude Monet, *Water Lilies* (1916–1919), Metropolitan Museum of Art, object 1983.532. Image from Wikimedia Commons: [Water Lilies MET DT1856.jpg](https://commons.wikimedia.org/wiki/File:Water_Lilies_MET_DT1856.jpg). The image is dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Claude Monet, *Water Lilies* (1906), Art Institute of Chicago, object 1933.1157 (artwork ID 16568). Image supplied through the Art Institute's IIIF image API. The museum identifies the artwork as public domain; see the [artwork record](https://www.artic.edu/artworks/16568/water-lilies) and [Open Access API documentation](https://api.artic.edu/docs/).
