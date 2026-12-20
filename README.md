@@ -1,6 +1,12 @@
 # Katie & Freddie Wedding Website
 
-A small static wedding weekend site designed for GitHub Pages. Edit `index.html` to add your dates, venues, travel details, and RSVP link. Adjust colors and layout in `styles.css`.
+A small static wedding website designed for GitHub Pages. The site has three pages:
+
+- `index.html` — Wedding Weekend schedule
+- `travel-accommodations.html` — travel and places to stay
+- `rsvp.html` — RSVP information and form link
+
+Edit the relevant HTML page to add your dates, venues, travel details, and RSVP link. Adjust colors and layout in `styles.css`.
 
 ## Publish with GitHub Pages
 
