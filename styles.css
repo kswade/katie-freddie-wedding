@@ -102,7 +102,7 @@ h3 { font: 500 1.65rem var(--serif); margin-bottom: .3rem; }
 .guest-response-card legend { padding: 0 .35rem; font: 500 1.45rem var(--serif); }
 .guest-response-card label:last-child { grid-column: 1 / -1; }
 .guest-response-form > .button { width: fit-content; border: 0; cursor: pointer; font: 500 .76rem var(--sans); }
-.guest-response-form > .button:disabled { opacity: .65; cursor: wait; }
+.guest-response-form > .button:disabled { opacity: .65; cursor: default; }
 .closing { padding: 5rem 1rem; text-align: center; background: #e8ded0; }
 .closing h2 { margin-bottom: .5rem; }
 .closing > p:last-child { color: var(--muted); font: italic 1.1rem var(--serif); margin: 0; }

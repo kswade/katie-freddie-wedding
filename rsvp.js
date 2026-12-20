@@ -157,6 +157,7 @@ function openGroup(group) {
     }
 
     message.textContent = "Thank you! Your household RSVP has been saved.";
+    submit.textContent = "RSVP submitted ✓";
     form.querySelectorAll("input, select, textarea, button").forEach((control) => { control.disabled = true; });
   });
 
