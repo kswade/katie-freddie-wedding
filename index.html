@@ -3,57 +3,54 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6efe0" />
+    <meta name="theme-color" content="#fbf4ea" />
     <meta name="description" content="Katie and Freddie are getting married in Grand Beach, Michigan on Saturday, September 25, 2027." />
     <title>Katie &amp; Freddie</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261221-letter" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter+Tight:wght@400;500&family=Homemade+Apple&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261221-v3" />
   </head>
-  <body>
-    <div class="sheet">
-      <header class="masthead">
-        <a class="arch" href="index.html" aria-label="Katie and Freddie, home"><img src="assets/grand_beach_arch_transparent.png" alt="" /></a>
-        <p class="names"><a href="index.html">Katie <span>&amp;</span> Freddie</a></p>
-        <nav aria-label="Main navigation"><ul>
+  <body class="page-welcome">
+    <header class="site-header">
+      <a class="arch" href="index.html" aria-label="Katie and Freddie, home"><img src="assets/grand_beach_arch_transparent.png" alt="" /></a>
+      <nav aria-label="Main navigation"><ul>
           <li><a href="index.html" aria-current="page">Welcome</a></li>
           <li><a href="wedding-day.html">The Wedding Day</a></li>
           <li><a href="travel-accommodations.html">Travel &amp; Stay</a></li>
           <li><a href="gifts.html">Gifts</a></li>
           <li><a href="rsvp.html">RSVP</a></li>
-        </ul></nav>
-      </header>
+      </ul></nav>
+    </header>
 
-      <!-- COPY: everything between <main> and </main> is the page's text. Change the words; leave the tags around them. -->
-      <main>
-        <h1 class="visually-hidden">Welcome</h1>
-        <p class="dateline">Grand Beach, Michigan<br />Saturday, September 25, 2027</p>
+    <!-- COPY: everything between <main> and </main> is the page's text. Change the words; leave the tags around them. -->
+    <main>
+      <section class="hero">
+        <p class="small-caps">Saturday, September 25, 2027 · Grand Beach, Michigan</p>
+        <h1>Katie <em>&amp;</em> Freddie</h1>
+      </section>
 
-        <p class="salutation">Dear friends and family,</p>
-
-        <p>We’re getting married in the Lockies’ backyard in Grand Beach, and we know that means almost all of you are driving up from Chicago to be there. Thank you. Truly.</p>
-
-        <p>Because you’re making the trip for us, we’ve planned every minute so you can just show up, grab a coffee and be in the moment with us. Everything you need is in these pages, and if it isn’t, just ask.</p>
+      <div class="content">
+        <div class="note">
+          <p>Hi everyone,</p>
+          <p>We’re getting married in the Lockies’ backyard in Grand Beach, and we know that means almost all of you are driving up from Chicago to be there. Thank you. Truly.</p>
+          <p>Because you’re making the trip for us, we’ve planned every minute so you can just show up, grab a coffee and be in the moment with us.</p>
+          <p class="signature">Katie <span class="amp">&amp;</span> Freddie</p>
+        </div>
 
         <!-- VIDEO: when the home-movie clip is ready, save it as assets/home-movie.mp4 and replace the placeholder <div> below with:
              <video src="assets/home-movie.mp4" autoplay muted loop playsinline></video> -->
-        <figure class="snapshot">
-          <div class="snapshot-frame">
-            <div class="snapshot-placeholder" role="img" aria-label="Home-movie clip, coming soon">home movie<br />coming soon</div>
-          </div>
-          <figcaption>On our engagement trip</figcaption>
+        <figure class="clip">
+          <div class="clip-placeholder" role="img" aria-label="Home-movie clip, coming soon">Home movie coming soon</div>
         </figure>
 
-        <p class="signoff">With love,<br /><span>Katie &amp; Freddie</span></p>
+        <p class="next"><a href="wedding-day.html">See the plan for Saturday <span aria-hidden="true">→</span></a></p>
+      </div>
+    </main>
 
-        <p class="turn"><a href="wedding-day.html">Next, here’s how Saturday goes →</a></p>
-      </main>
-
-      <footer>
-        <p class="fleuron" aria-hidden="true">❦</p>
-        <p>Saturday, September 25, 2027 · Grand Beach, Michigan</p>
-      </footer>
-    </div>
+    <footer class="site-footer">
+      <p class="signature">Katie <span class="amp">&amp;</span> Freddie</p>
+      <p class="small-caps">September 25, 2027 · Grand Beach, Michigan</p>
+    </footer>
   </body>
 </html>

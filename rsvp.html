@@ -3,58 +3,58 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6efe0" />
+    <meta name="theme-color" content="#fbf4ea" />
     <meta name="description" content="RSVP for Katie and Freddie's wedding." />
     <title>RSVP · Katie &amp; Freddie</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261221-letter" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter+Tight:wght@400;500&family=Homemade+Apple&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261221-v3" />
   </head>
-  <body>
-    <div class="sheet">
-      <header class="masthead">
-        <a class="arch" href="index.html" aria-label="Katie and Freddie, home"><img src="assets/grand_beach_arch_transparent.png" alt="" /></a>
-        <p class="names"><a href="index.html">Katie <span>&amp;</span> Freddie</a></p>
-        <nav aria-label="Main navigation"><ul>
+  <body class="page-rsvp">
+    <header class="site-header">
+      <a class="arch" href="index.html" aria-label="Katie and Freddie, home"><img src="assets/grand_beach_arch_transparent.png" alt="" /></a>
+      <nav aria-label="Main navigation"><ul>
           <li><a href="index.html">Welcome</a></li>
           <li><a href="wedding-day.html">The Wedding Day</a></li>
           <li><a href="travel-accommodations.html">Travel &amp; Stay</a></li>
           <li><a href="gifts.html">Gifts</a></li>
           <li><a href="rsvp.html" aria-current="page">RSVP</a></li>
-        </ul></nav>
-      </header>
+      </ul></nav>
+    </header>
 
-      <!-- COPY: everything between <main> and </main> is the page's text. Change the words; leave the tags around them. -->
-      <main>
+    <!-- COPY: everything between <main> and </main> is the page's text. Change the words; leave the tags around them. -->
+    <main>
+      <section class="hero">
+        <p class="small-caps">Kindly reply by [DATE]</p>
+        <h1>RSVP</h1>
+      </section>
+
+      <div class="content">
         <!-- The messages the form shows while it's used are at the top of rsvp.js, in RSVP_COPY.
              Keep every id="..." as it is: the form needs them. -->
-        <h1>RSVP</h1>
-
-        <p class="dateline dateline-center">Kindly reply by [DATE]</p>
-
-        <p>Type your name as it’s written on your invitation and we’ll find it, then reply for everyone on it. The names on your invitation are exactly who we’ve invited.</p>
+        <p class="intro">Type your name as it’s written on your invitation, then reply for everyone on it. The names on your invitation are exactly who we’ve invited.</p>
 
         <section class="rsvp-app" aria-labelledby="rsvp-form-heading">
           <h2 id="rsvp-form-heading" class="visually-hidden">Find your invitation</h2>
           <form id="guest-search" class="guest-search-form">
             <label>First name <input name="first_name" autocomplete="given-name" required maxlength="100" /></label>
             <label>Last name <input name="last_name" autocomplete="family-name" required maxlength="100" /></label>
-            <button class="button" type="submit">Find us</button>
+            <button class="button button-solid" type="submit">Find us</button>
           </form>
           <p class="form-message" id="search-message" role="status" aria-live="polite"></p>
           <div id="household-results" class="household-results" aria-live="polite"></div>
           <div id="rsvp-editor" class="rsvp-editor"></div>
         </section>
 
-        <p class="postscript">P.S. Questions, or need to change a reply? Email us at <a href="mailto:katiefreddiewedding@gmail.com">katiefreddiewedding@gmail.com</a>.</p>
-      </main>
+        <p class="aside">Questions, or need to change a reply? Email us at <a href="mailto:katiefreddiewedding@gmail.com">katiefreddiewedding@gmail.com</a>.</p>
+      </div>
+    </main>
 
-      <footer>
-        <p class="fleuron" aria-hidden="true">❦</p>
-        <p>Saturday, September 25, 2027 · Grand Beach, Michigan</p>
-      </footer>
-    </div>
-    <script type="module" src="rsvp.js?v=20261221-letter"></script>
+    <footer class="site-footer">
+      <p class="signature">Katie <span class="amp">&amp;</span> Freddie</p>
+      <p class="small-caps">September 25, 2027 · Grand Beach, Michigan</p>
+    </footer>
+    <script type="module" src="rsvp.js?v=20261221-v3"></script>
   </body>
 </html>
