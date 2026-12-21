@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fbf4ea" />
+    <meta name="theme-color" content="#fbf2e7" />
     <meta name="description" content="Katie and Freddie are getting married in Grand Beach, Michigan on Saturday, September 25, 2027." />
     <title>Katie &amp; Freddie</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter+Tight:wght@400;500&family=Homemade+Apple&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261221-v3" />
+    <link rel="stylesheet" href="styles.css?v=20261221-v4" />
   </head>
   <body class="page-welcome">
     <header class="site-header">
@@ -23,34 +23,35 @@
       </ul></nav>
     </header>
 
-    <!-- COPY: everything between <main> and </main> is the page's text. Change the words; leave the tags around them. -->
+    <!-- COPY: everything between <main> and </main> is the page's text. Change the words; leave the tags around them.
+         Each <section class="block ..."> is one colored block on the painting. -->
     <main>
-      <section class="hero">
-        <p class="small-caps">Saturday, September 25, 2027 · Grand Beach, Michigan</p>
+      <div class="hero">
+        <p class="label">September 25, 2027 · Grand Beach, Michigan</p>
         <h1>Katie <em>&amp;</em> Freddie</h1>
-      </section>
+      </div>
 
-      <div class="content">
-        <div class="note">
+      <div class="collage">
+        <section class="block block-cream welcome-note">
           <p>Hi everyone,</p>
           <p>We’re getting married in the Lockies’ backyard in Grand Beach, and we know that means almost all of you are driving up from Chicago to be there. Thank you. Truly.</p>
           <p>Because you’re making the trip for us, we’ve planned every minute so you can just show up, grab a coffee and be in the moment with us.</p>
           <p class="signature">Katie <span class="amp">&amp;</span> Freddie</p>
-        </div>
+        </section>
 
         <!-- VIDEO: when the home-movie clip is ready, save it as assets/home-movie.mp4 and replace the placeholder <div> below with:
              <video src="assets/home-movie.mp4" autoplay muted loop playsinline></video> -->
-        <figure class="clip">
-          <div class="clip-placeholder" role="img" aria-label="Home-movie clip, coming soon">Home movie coming soon</div>
+        <figure class="block block-powder welcome-clip">
+          <div class="clip-placeholder" role="img" aria-label="Home-movie clip, coming soon">home movie coming soon</div>
         </figure>
 
-        <p class="next"><a href="wedding-day.html">See the plan for Saturday <span aria-hidden="true">→</span></a></p>
+        <p class="block block-cherry next next-center"><a href="wedding-day.html">See the plan for Saturday <span aria-hidden="true">→</span></a></p>
       </div>
     </main>
 
     <footer class="site-footer">
       <p class="signature">Katie <span class="amp">&amp;</span> Freddie</p>
-      <p class="small-caps">September 25, 2027 · Grand Beach, Michigan</p>
+      <p class="label">September 25, 2027 · Grand Beach, Michigan</p>
     </footer>
   </body>
 </html>

@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fbf4ea" />
+    <meta name="theme-color" content="#fbf2e7" />
     <meta name="description" content="A note about gifts from Katie and Freddie." />
     <title>Gifts · Katie &amp; Freddie</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter+Tight:wght@400;500&family=Homemade+Apple&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261221-v3" />
+    <link rel="stylesheet" href="styles.css?v=20261221-v4" />
   </head>
   <body class="page-gifts">
     <header class="site-header">
@@ -23,25 +23,30 @@
       </ul></nav>
     </header>
 
-    <!-- COPY: everything between <main> and </main> is the page's text. Change the words; leave the tags around them. -->
+    <!-- COPY: everything between <main> and </main> is the page's text. Change the words; leave the tags around them.
+         Each <section class="block ..."> is one colored block on the painting. -->
     <main>
-      <section class="hero">
-        <p class="small-caps">A note about gifts</p>
+      <div class="hero">
+        <p class="label">A note about gifts</p>
         <h1>Gifts</h1>
-      </section>
+      </div>
 
-      <div class="content">
-        <p class="intro centered">We truly don’t need a thing. We live in a small apartment and already have everything we could ask for, so please don’t bring gifts. Driving up to celebrate with us is more than enough.</p>
-        <!-- If you add a honeymoon fund later, add this line and the link:
-             <p class="centered">If you’d still like to do something, we’ve set up a small <a href="PASTE-FUND-LINK">honeymoon fund here</a>.</p> -->
+      <div class="collage">
+        <section class="block block-cherry gifts-note">
+          <p class="big">We truly don’t need a thing.</p>
+          <p>We live in a small apartment and already have everything we could ask for, so please don’t bring gifts. Driving up to celebrate with us is more than enough.</p>
+          <!-- If you add a honeymoon fund later, add this line and the link:
+               <p>If you’d still like to do something, we’ve set up a small <a href="PASTE-FUND-LINK">honeymoon fund here</a>.</p> -->
+          <p class="signature">Katie <span class="amp">&amp;</span> Freddie</p>
+        </section>
 
-        <p class="next"><a href="rsvp.html">RSVP <span aria-hidden="true">→</span></a></p>
+        <p class="block block-cherry next next-center"><a href="rsvp.html">RSVP <span aria-hidden="true">→</span></a></p>
       </div>
     </main>
 
     <footer class="site-footer">
       <p class="signature">Katie <span class="amp">&amp;</span> Freddie</p>
-      <p class="small-caps">September 25, 2027 · Grand Beach, Michigan</p>
+      <p class="label">September 25, 2027 · Grand Beach, Michigan</p>
     </footer>
   </body>
 </html>

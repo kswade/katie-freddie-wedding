@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fbf4ea" />
+    <meta name="theme-color" content="#fbf2e7" />
     <meta name="description" content="Getting to Grand Beach, Michigan and places to stay for Katie and Freddie's wedding." />
     <title>Travel &amp; Stay · Katie &amp; Freddie</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter+Tight:wght@400;500&family=Homemade+Apple&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261221-v3" />
+    <link rel="stylesheet" href="styles.css?v=20261221-v4" />
   </head>
   <body class="page-travel">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <symbol id="icon-chicago" viewBox="0 0 24 24"><polygon fill="#b5303a" points="12.0,2.0 14.3,8.0 20.7,7.0 16.6,12.0 20.7,17.0 14.3,16.0 12.0,22.0 9.7,16.0 3.3,17.0 7.4,12.0 3.3,7.0 9.7,8.0" /></symbol>
-      <symbol id="icon-michigan" viewBox="0 0 24 24"><path fill="#51698a" d="M6.5 21V8.5a4.25 4.25 0 0 1 8.5 0v3.2l1.4-1.8a1.9 1.9 0 0 1 3 2.3L15 18.2V21z" /></symbol>
+      <symbol id="icon-chicago" viewBox="0 0 24 24"><polygon fill="#b3202f" points="12.0,2.0 14.3,8.0 20.7,7.0 16.6,12.0 20.7,17.0 14.3,16.0 12.0,22.0 9.7,16.0 3.3,17.0 7.4,12.0 3.3,7.0 9.7,8.0" /></symbol>
+      <symbol id="icon-michigan" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 21V8.5a4.25 4.25 0 0 1 8.5 0v3.2l1.4-1.8a1.9 1.9 0 0 1 3 2.3L15 18.2V21z" /></symbol>
     </svg>
     <header class="site-header">
       <a class="arch" href="index.html" aria-label="Katie and Freddie, home"><img src="assets/grand_beach_arch_transparent.png" alt="" /></a>
@@ -27,44 +27,53 @@
       </ul></nav>
     </header>
 
-    <!-- COPY: everything between <main> and </main> is the page's text. Change the words; leave the tags around them. -->
+    <!-- COPY: everything between <main> and </main> is the page's text. Change the words; leave the tags around them.
+         Each <section class="block ..."> is one colored block on the painting. -->
     <main>
-      <section class="hero">
-        <p class="small-caps">Getting here &amp; where to sleep</p>
+      <div class="hero">
+        <p class="label">Getting here &amp; where to sleep</p>
         <h1>Travel &amp; Stay</h1>
-      </section>
+      </div>
 
-      <div class="content">
-        <p class="intro">Almost all of you are driving up from Chicago, so this is mostly about the drive and where to sleep.</p>
+      <div class="collage">
+        <section class="block block-cream travel-here">
+          <h2>Getting here</h2>
+          <p>Almost all of you are driving up from Chicago, so this is mostly about the drive and where to sleep.</p>
+          <dl class="notes">
+            <div><dt>The drive</dt><dd>[About how long it takes from Chicago, and the easiest route.] Remember Michigan is an hour ahead.</dd></div>
+            <div><dt>Parking</dt><dd>There’s no parking at the house. [Until the village confirms: park at Village Hall, then walk over or catch a golf cart shuttle during the hour before the ceremony.]</dd></div>
+            <div><dt>Getting around</dt><dd>Everything on Saturday is walkable within the village.</dd></div>
+          </dl>
+        </section>
 
-        <h2>Getting here</h2>
-        <dl class="notes">
-          <div><dt>The drive</dt><dd>[About how long it takes from Chicago, and the easiest route.] Remember <svg class="tz" aria-hidden="true"><use href="#icon-michigan" /></svg>Michigan is an hour ahead.</dd></div>
-          <div><dt>Parking</dt><dd>There’s no parking at the house. [Until the village confirms: park at Village Hall, then walk over or catch a golf cart shuttle during the hour before the ceremony.]</dd></div>
-          <div><dt>Bus</dt><dd>We’re working on a bus to and from Chicago. Details coming soon.</dd></div>
-          <div><dt>Getting around</dt><dd>Everything on Saturday is walkable within the village.</dd></div>
-        </dl>
+        <section class="block block-chartreuse travel-bus">
+          <p class="label">Coming soon</p>
+          <p class="big">We’re working on a bus to and from Chicago.</p>
+          <p>Details to follow.</p>
+        </section>
 
-        <h2>Where to stay</h2>
-        <dl class="notes">
-          <div><dt>The Neighborhood Hotel</dt><dd>We’ve reserved the entire Neighborhood Hotel in Grand Beach. Rooms are limited, so we’ll reach out about booking.
-            <!-- When the booking link is set, add it here: <a href="PASTE-BOOKING-LINK">Book a room ↗</a> -->
-          </dd></div>
-          <div><dt>Airbnb &amp; Vrbo</dt><dd>These open a search already set to Grand Beach for the wedding weekend (Friday, September 24 to Sunday, September 26). Widen the map to the towns next door for more options. Anything within walking distance means no driving on Saturday.
-            <span class="buttons">
-              <a class="button" href="https://www.airbnb.com/s/Grand-Beach--MI/homes?checkin=2027-09-24&amp;checkout=2027-09-26&amp;adults=2" target="_blank" rel="noopener">Airbnb ↗</a>
-              <a class="button" href="https://www.vrbo.com/search?destination=Grand%20Beach%2C%20Michigan&amp;startDate=2027-09-24&amp;endDate=2027-09-26&amp;adults=2" target="_blank" rel="noopener">Vrbo ↗</a>
-            </span>
-          </dd></div>
-        </dl>
+        <section class="block block-powder travel-stay">
+          <h2>Where to stay</h2>
+          <dl class="notes">
+            <div><dt>The Neighborhood Hotel</dt><dd>We’ve reserved the entire Neighborhood Hotel in Grand Beach. Rooms are limited, so we’ll reach out about booking.
+              <!-- When the booking link is set, add it here: <a href="PASTE-BOOKING-LINK">Book a room ↗</a> -->
+            </dd></div>
+            <div><dt>Airbnb &amp; Vrbo</dt><dd>These open a search already set to Grand Beach for the wedding weekend (Friday, September 24 to Sunday, September 26). Widen the map to the towns next door for more options. Anything within walking distance means no driving on Saturday.
+              <span class="buttons">
+                <a class="button" href="https://www.airbnb.com/s/Grand-Beach--MI/homes?checkin=2027-09-24&amp;checkout=2027-09-26&amp;adults=2" target="_blank" rel="noopener">Airbnb ↗</a>
+                <a class="button" href="https://www.vrbo.com/search?destination=Grand%20Beach%2C%20Michigan&amp;startDate=2027-09-24&amp;endDate=2027-09-26&amp;adults=2" target="_blank" rel="noopener">Vrbo ↗</a>
+              </span>
+            </dd></div>
+          </dl>
+        </section>
 
-        <p class="next"><a href="gifts.html">Gifts <span aria-hidden="true">→</span></a></p>
+        <p class="block block-cherry next next-right"><a href="gifts.html">Gifts <span aria-hidden="true">→</span></a></p>
       </div>
     </main>
 
     <footer class="site-footer">
       <p class="signature">Katie <span class="amp">&amp;</span> Freddie</p>
-      <p class="small-caps">September 25, 2027 · Grand Beach, Michigan</p>
+      <p class="label">September 25, 2027 · Grand Beach, Michigan</p>
     </footer>
   </body>
 </html>
