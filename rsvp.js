@@ -58,6 +58,10 @@ function groupGuests(rows) {
     }
     groups.get(row.match_key).guests.push(row);
   }
+  // Show each household's guests in guest_id order.
+  for (const group of groups.values()) {
+    group.guests.sort((a, b) => Number(a.guest_id) - Number(b.guest_id));
+  }
   return [...groups.values()];
 }
 
