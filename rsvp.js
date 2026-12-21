@@ -124,10 +124,10 @@ function openGroup(group) {
     if (hasSavedRsvp(guest)) {
       const submittedCard = makeElement("article", "guest-response-card submitted-guest-card");
       submittedCard.append(makeElement("h3", "", displayName(guest)));
-      appendResponseSummary(submittedCard, "Wedding celebration", attendanceLabel(guest.wedding_rsvp));
       if (guest.rehearsal_invite) {
         appendResponseSummary(submittedCard, "Rehearsal dinner", attendanceLabel(guest.rehearsal_rsvp));
       }
+      appendResponseSummary(submittedCard, "Wedding celebration", attendanceLabel(guest.wedding_rsvp));
       appendResponseSummary(submittedCard, "Dietary restrictions", guest.dietary_restriction || "None provided");
 
       const contactNote = makeElement("p", "submitted-note", "Already submitted. To request a change, contact Katie & Freddie at ");
@@ -153,7 +153,7 @@ function openGroup(group) {
       rehearsalLabel.append(rehearsalSelect);
     }
 
-    const dietaryLabel = makeElement("label", "", "We will be serving dinner family-style. Please list any dietary restrictions and we’ll do our best to accommodate.");
+    const dietaryLabel = makeElement("label", "dietary-field", "We will be serving dinner family-style. Please list any dietary restrictions and we’ll do our best to accommodate.");
     const dietaryInput = document.createElement("textarea");
     dietaryInput.name = "dietary_restriction";
     dietaryInput.rows = 2;
@@ -162,9 +162,11 @@ function openGroup(group) {
     dietaryInput.value = guest.dietary_restriction ?? "";
     dietaryLabel.append(dietaryInput);
 
-    guestCard.append(legend, weddingLabel);
-    if (rehearsalLabel) guestCard.append(rehearsalLabel);
-    guestCard.append(dietaryLabel);
+    // Rehearsal dinner (when invited) comes first, then the wedding, then dietary notes.
+    const fields = makeElement("div", "guest-fields");
+    if (rehearsalLabel) fields.append(rehearsalLabel);
+    fields.append(weddingLabel, dietaryLabel);
+    guestCard.append(legend, fields);
     form.append(guestCard);
     pendingGuests.push(guest);
   }

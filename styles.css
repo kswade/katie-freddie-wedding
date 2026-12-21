@@ -174,10 +174,10 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--s
 .guest-response-panel { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--oxblood); }
 .form-intro { font-style: italic; }
 .guest-response-form { display: grid; gap: .5rem; }
-.guest-response-card { margin: 0; padding: 1.4rem 0; border: 0; border-bottom: 1px solid rgba(59, 13, 18, .18); display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 1.6rem; min-width: 0; }
-.guest-response-card legend { float: left; width: 100%; padding: 0; margin-bottom: .2rem; font: 400 1.45rem var(--display); }
-.guest-response-card legend + * { clear: both; }
-.guest-response-card label:last-child { grid-column: 1 / -1; font: italic 1.02rem/1.5 var(--text); letter-spacing: 0; text-transform: none; color: var(--oxblood); }
+.guest-response-card { margin: 0; padding: 1.4rem 0; border: 0; border-bottom: 1px solid rgba(59, 13, 18, .18); min-width: 0; }
+.guest-response-card legend { float: left; width: 100%; padding: 0; margin-bottom: 1rem; font: 400 1.45rem var(--display); }
+.guest-fields { clear: both; display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1.6rem; align-items: end; }
+.dietary-field { grid-column: 1 / -1; font: italic 1.02rem/1.5 var(--text); letter-spacing: 0; text-transform: none; color: var(--oxblood); }
 .guest-response-form > .button { justify-self: start; margin-top: 1rem; }
 .submitted-guest-card { display: block; }
 .submitted-guest-card h3 { margin-bottom: .35rem; }
@@ -210,7 +210,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--s
   .schedule li { grid-template-columns: 5.6rem 1fr; gap: .8rem; }
   .schedule .ev { font-size: 1.3rem; }
   .schedule .ev em { display: block; margin: 0; font-size: 1rem; }
-  .guest-search-form, .guest-response-card { grid-template-columns: 1fr; }
+  .guest-search-form, .guest-fields { grid-template-columns: 1fr; }
   .guest-search-form .button { justify-self: start; }
 }
 
