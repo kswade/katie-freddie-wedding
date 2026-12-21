@@ -97,6 +97,7 @@ h3 { margin: 0 0 .15rem; font: 400 1.3rem/1.25 var(--display); }
 .vhs-sp { top: 1rem; right: 1.2rem; }
 .vhs-date { bottom: 1rem; right: 1.2rem; }
 .vhs-label { position: relative; padding: 1rem 0 1.1rem; display: flex; justify-content: center; }
+.vhs-label img { display: block; width: auto; max-width: 100%; height: clamp(1.7rem, 3.8vw, 2.6rem); margin: .2rem auto .15rem; }
 .vhs-label span {
   display: inline-block; min-width: 60%; padding: .5rem 1.6rem .35rem; text-align: center;
   background:
