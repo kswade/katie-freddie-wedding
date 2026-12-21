@@ -84,13 +84,38 @@ searchForm.addEventListener("submit", async (event) => {
 function openGroup(group) {
   householdResults.replaceChildren();
   rsvpEditor.replaceChildren();
-  const panel = makeElement("section", "rsvp-form-panel guest-response-panel");
-  panel.append(makeElement("p", "eyebrow", "REPLY FOR EACH GUEST"));
-  panel.append(makeElement("h2", "", group.household_nickname || group.household_last_name || "Your household"));
-  panel.append(makeElement("p", "form-intro", "Please choose a response for each guest. The rehearsal dinner question appears only for guests invited to that event."));
-
+  const submittedGuests = group.guests.filter((guest) => guest.rsvp_id !== null && guest.rsvp_id !== undefined);
+  const pendingGuests = [];
   const form = makeElement("form", "guest-response-form");
+  const panel = makeElement("section", "rsvp-form-panel guest-response-panel");
+  panel.append(makeElement("p", "eyebrow", submittedGuests.length ? "HOUSEHOLD RESPONSES" : "REPLY FOR EACH GUEST"));
+  panel.append(makeElement("h2", "", group.household_nickname || group.household_last_name || "Your household"));
+  const intro = submittedGuests.length === group.guests.length
+    ? "These guests have already submitted their RSVP. Contact us if anything needs to change."
+    : submittedGuests.length
+      ? "Saved responses are shown below. Please reply for the remaining guests."
+      : "Please choose a response for each guest. The rehearsal dinner question appears only for guests invited to that event.";
+  panel.append(makeElement("p", "form-intro", intro));
+
   for (const guest of group.guests) {
+    if (guest.rsvp_id !== null && guest.rsvp_id !== undefined) {
+      const submittedCard = makeElement("article", "guest-response-card submitted-guest-card");
+      submittedCard.append(makeElement("h3", "", displayName(guest)));
+      appendResponseSummary(submittedCard, "Wedding celebration", attendanceLabel(guest.wedding_rsvp));
+      if (guest.rehearsal_invite) {
+        appendResponseSummary(submittedCard, "Rehearsal dinner", attendanceLabel(guest.rehearsal_rsvp));
+      }
+      appendResponseSummary(submittedCard, "Dietary restrictions", guest.dietary_restriction || "None provided");
+
+      const contactNote = makeElement("p", "submitted-note", "Already submitted. To request a change, contact Katie & Freddie at ");
+      const contactLink = makeElement("a", "", "katiefreddiewedding@gmail.com");
+      contactLink.href = "mailto:katiefreddiewedding@gmail.com";
+      contactNote.append(contactLink, document.createTextNode("."));
+      submittedCard.append(contactNote);
+      panel.append(submittedCard);
+      continue;
+    }
+
     const guestCard = makeElement("fieldset", "guest-response-card");
     const legend = makeElement("legend", "", displayName(guest));
 
@@ -111,59 +136,75 @@ function openGroup(group) {
     dietaryInput.rows = 2;
     dietaryInput.maxLength = 500;
     dietaryInput.placeholder = "Optional";
+    dietaryInput.value = guest.dietary_restriction ?? "";
     dietaryLabel.append(dietaryInput);
 
     guestCard.append(legend, weddingLabel);
     if (rehearsalLabel) guestCard.append(rehearsalLabel);
     guestCard.append(dietaryLabel);
     form.append(guestCard);
+    pendingGuests.push(guest);
   }
 
-  const message = makeElement("p", "form-message");
-  message.setAttribute("role", "status");
-  message.setAttribute("aria-live", "polite");
-  const submit = makeElement("button", "button", "Submit household RSVP →");
-  submit.type = "submit";
-  form.append(message, submit);
+  if (pendingGuests.length) {
+    const message = makeElement("p", "form-message");
+    message.setAttribute("role", "status");
+    message.setAttribute("aria-live", "polite");
+    const submit = makeElement("button", "button", "Submit household RSVP →");
+    submit.type = "submit";
+    form.append(message, submit);
+    panel.append(form);
 
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    message.textContent = "Saving your responses…";
-    submit.disabled = true;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      message.textContent = "Saving your responses…";
+      submit.disabled = true;
 
-    const answerCards = [...form.querySelectorAll(".guest-response-card")];
-    const answers = answerCards.map((card, index) => {
-      const guest = group.guests[index];
-      const wedding = card.querySelector('[name="wedding_rsvp"]').value;
-      const rehearsal = card.querySelector('[name="rehearsal_rsvp"]')?.value ?? "";
-      return {
-        guest_id: guest.guest_id,
-        wedding_rsvp: wedding === "true",
-        rehearsal_rsvp: rehearsal === "" ? null : rehearsal === "true",
-        dietary_restriction: card.querySelector('[name="dietary_restriction"]').value.trim() || null,
-      };
+      const answerCards = [...form.querySelectorAll("fieldset.guest-response-card")];
+      const answers = answerCards.map((card, index) => {
+        const guest = pendingGuests[index];
+        const wedding = card.querySelector('[name="wedding_rsvp"]').value;
+        const rehearsal = card.querySelector('[name="rehearsal_rsvp"]')?.value ?? "";
+        return {
+          guest_id: guest.guest_id,
+          wedding_rsvp: wedding === "true",
+          rehearsal_rsvp: rehearsal === "" ? null : rehearsal === "true",
+          dietary_restriction: card.querySelector('[name="dietary_restriction"]').value.trim() || null,
+        };
+      });
+
+      const { error } = await supabase.rpc("submit_household_rsvp", {
+        p_household_id: group.household_id,
+        p_answers: answers,
+      });
+
+      if (error) {
+        message.textContent = "We couldn’t save your RSVP. It may already have been submitted. Contact us if you need help.";
+        console.error("RSVP submission failed", error);
+        submit.disabled = false;
+        return;
+      }
+
+      message.textContent = "Thank you! Your household RSVP has been saved.";
+      submit.textContent = "RSVP submitted ✓";
+      form.querySelectorAll("input, select, textarea, button").forEach((control) => { control.disabled = true; });
     });
+  }
 
-    const { error } = await supabase.rpc("submit_household_rsvp", {
-      p_household_id: group.household_id,
-      p_answers: answers,
-    });
-
-    if (error) {
-      message.textContent = "We couldn’t save your RSVP. Please try again or contact us for help.";
-      console.error("RSVP submission failed", error);
-      submit.disabled = false;
-      return;
-    }
-
-    message.textContent = "Thank you! Your household RSVP has been saved.";
-    submit.textContent = "RSVP submitted ✓";
-    form.querySelectorAll("input, select, textarea, button").forEach((control) => { control.disabled = true; });
-  });
-
-  panel.append(form);
   rsvpEditor.append(panel);
   panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function attendanceLabel(value) {
+  if (value === true) return "Attending";
+  if (value === false) return "Unable to attend";
+  return "No response";
+}
+
+function appendResponseSummary(container, label, value) {
+  const row = makeElement("p", "submitted-response-line");
+  row.append(makeElement("strong", "", `${label}: `), document.createTextNode(value));
+  container.append(row);
 }
 
 function makeResponseSelect(name, required) {

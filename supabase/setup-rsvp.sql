@@ -59,7 +59,11 @@ returns table (
   suffix character varying,
   rehearsal_invite boolean,
   household_nickname character varying,
-  household_last_name character varying
+  household_last_name character varying,
+  rsvp_id bigint,
+  wedding_rsvp boolean,
+  rehearsal_rsvp boolean,
+  dietary_restriction character varying
 )
 language sql
 stable
@@ -88,7 +92,11 @@ as $function$
     member.suffix,
     member.rehearsal_invite,
     home.household_nickname,
-    home.household_last_name
+    home.household_last_name,
+    response.rsvp_id,
+    response.wedding_rsvp,
+    response.rehearsal_rsvp,
+    response.dietary_restriction
   from matching_guests as matched
   join public.guests as member
     on (
@@ -100,6 +108,8 @@ as $function$
     )
   left join public.households as home
     on home.household_id = matched.household_id
+  left join public.rsvp as response
+    on response.guest_id = member.guest_id
   order by match_key, member.last_name, member.first_name, member.guest_id;
 $function$;
 
@@ -115,7 +125,7 @@ as $function$
 declare
   answer_count integer;
   distinct_guest_count integer;
-  household_guest_count integer;
+  inserted_count integer;
 begin
   if p_answers is null or jsonb_typeof(p_answers) is distinct from 'array' then
     raise exception 'RSVP answers must be a JSON array.';
@@ -151,15 +161,21 @@ begin
     if answer_count <> 1 then
       raise exception 'An individual invitation can only submit one guest.';
     end if;
-  else
-    select count(*)
-    into household_guest_count
+  elsif not exists (
+    select 1
     from public.guests as guest
-    where guest.household_id = p_household_id;
+    where guest.household_id = p_household_id
+  ) then
+    raise exception 'Household invitation was not found.';
+  end if;
 
-    if household_guest_count = 0 or household_guest_count <> answer_count then
-      raise exception 'Please submit an answer for each guest in the household.';
-    end if;
+  if exists (
+    select 1
+    from jsonb_array_elements(p_answers) as answer(value)
+    join public.rsvp as response
+      on response.guest_id = (answer.value ->> 'guest_id')::bigint
+  ) then
+    raise exception 'One or more guests have already submitted. Contact Katie & Freddie at katiefreddiewedding@gmail.com to request a change.';
   end if;
 
   if exists (
@@ -211,11 +227,12 @@ begin
     dietary_restriction text
   )
   on conflict (guest_id) where guest_id is not null
-  do update set
-    household_id = excluded.household_id,
-    wedding_rsvp = excluded.wedding_rsvp,
-    rehearsal_rsvp = excluded.rehearsal_rsvp,
-    dietary_restriction = excluded.dietary_restriction;
+  do nothing;
+
+  get diagnostics inserted_count = row_count;
+  if inserted_count <> answer_count then
+    raise exception 'One or more guests have already submitted. Contact Katie & Freddie at katiefreddiewedding@gmail.com to request a change.';
+  end if;
 end;
 $function$;
 

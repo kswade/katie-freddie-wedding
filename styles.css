@@ -116,6 +116,12 @@ h3 { font: 500 1.65rem var(--serif); margin-bottom: .3rem; }
 .guest-response-panel { margin-top: 1rem; }
 .guest-response-form { display: grid; gap: 1rem; }
 .guest-response-card { margin: 0; padding: 1.5rem; border: 1px solid #cbd1c7; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.submitted-guest-card { background: rgba(226, 228, 224, .9); color: #596257; }
+.submitted-guest-card h3, .submitted-guest-card .submitted-note { grid-column: 1 / -1; }
+.submitted-guest-card .submitted-note { margin: .5rem 0 0; font-size: .76rem; line-height: 1.5; }
+.submitted-guest-card .submitted-note a { color: var(--blue); }
+.submitted-response-line { margin: 0; font-size: .82rem; }
+.submitted-response-line strong { color: var(--ink); }
 .guest-response-card legend { padding: 0 .35rem; font: 500 1.45rem var(--serif); }
 .guest-response-card label:last-child { grid-column: 1 / -1; }
 .guest-response-form > .button { width: fit-content; border: 0; cursor: pointer; font: 500 .76rem var(--sans); }
