@@ -5,7 +5,8 @@ A small static wedding website designed for GitHub Pages. The site has five page
 - `index.html`: Welcome (thank-you note and home-movie clip)
 - `wedding-day.html`: Wedding Details (Saturday's schedule in Chicago and Michigan time, plus good-to-know notes)
 - `travel-accommodations.html`: Travel & Stay (the drive, parking, bus, hotel, Airbnb and Vrbo)
-- `gifts.html`: Gifts
+- `good-to-know.html`: Good to Know (weather, what to wear, rides, food and gifts)
+- `gifts.html`: forwards old links to Good to Know
 - `rsvp.html`: RSVP form, with `rsvp.js` handling the lookup and replies
 - `supabase-config.js` and `supabase-client.js`: browser-safe Supabase client setup
 
@@ -42,6 +43,6 @@ The `assets/water-lilies-monet.jpg` background is Monet's *Water Lilies* (1906),
 - Header: pick a style to replace the cream strip.
 - Wedding Details: timeline wording; possibly an illustrated map of the day in place of the list.
 - Travel & Stay: fill in placeholders once the survey answers come in and plans are set; possibly a map.
-- Gifts: final wording, and whether the menu says "Gifts" or "A Note on Gifts".
+- Good to Know: final wording, including the gifts note.
 - RSVP: the reply-by date, and the pre-RSVP survey (form and Supabase table).
 - Before launch: clear test replies with `delete from public.rsvp;` (leave `guests` alone).
