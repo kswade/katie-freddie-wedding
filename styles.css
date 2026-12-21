@@ -219,3 +219,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--s
 /* Welcome sign-off: "With love," sits right above the handwritten names */
 .closing { margin: 1.6rem 0 0; }
 .signature-close { margin-top: .2rem; }
+
+/* Welcome page: the painting, softly blurred and washed in cream so the letter leads */
+.page-welcome { background: #d9dccf; }
+.page-welcome::before, .page-welcome::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.page-welcome::before { inset: -30px; background: #a9b6c8 url("assets/water-lilies-monet.jpg") center / cover; filter: blur(5px); }
+.page-welcome::after { background: rgba(251, 242, 231, .45); }
