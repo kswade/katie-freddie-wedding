@@ -3,7 +3,7 @@
 A small static wedding website designed for GitHub Pages. The site has five pages, following the wedding website content plan:
 
 - `index.html`: Welcome (thank-you note and home-movie clip)
-- `wedding-day.html`: The Wedding Day (Saturday's schedule in Chicago and Michigan time, plus good-to-know notes)
+- `wedding-day.html`: Wedding Details (Saturday's schedule in Chicago and Michigan time, plus good-to-know notes)
 - `travel-accommodations.html`: Travel & Stay (the drive, parking, bus, hotel, Airbnb and Vrbo)
 - `gifts.html`: Gifts
 - `rsvp.html`: RSVP form, with `rsvp.js` handling the lookup and replies
@@ -35,3 +35,13 @@ The browser client uses the project's publishable key in `supabase-config.js`. P
 Run `supabase/setup-rsvp.sql` in the Supabase SQL Editor after changes to the RSVP database functions. It enables RLS, keeps direct table access closed to browser roles, and adds two public functions: one exact-name household lookup and one household RSVP submission. The lookup returns existing RSVP values for a read-only summary. Guests with an existing RSVP are asked to contact Katie & Freddie to request a change. It expects `guests.rehearsal_invite` to be a boolean, and the form shows a rehearsal response only for guests where it is true. New submissions insert one RSVP row per guest; existing rows are not overwritten.
 
 The `assets/water-lilies-monet.jpg` background is Monet's *Water Lilies* (1906), Art Institute of Chicago object 1933.1157 (artwork ID 16568). Image source and rights details are in `assets/ATTRIBUTION.md`.
+
+## Still to do
+
+- Welcome: Katie's own letter (handwritten image, text transcribed), the home-movie clip, and signature images for the note and footer.
+- Header: pick a style to replace the cream strip.
+- Wedding Details: timeline wording; possibly an illustrated map of the day in place of the list.
+- Travel & Stay: fill in placeholders once the survey answers come in and plans are set; possibly a map.
+- Gifts: final wording, and whether the menu says "Gifts" or "A Note on Gifts".
+- RSVP: the reply-by date, and the pre-RSVP survey (form and Supabase table).
+- Before launch: clear test replies with `delete from public.rsvp;` (leave `guests` alone).

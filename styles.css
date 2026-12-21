@@ -35,7 +35,7 @@ p:last-child { margin-bottom: 0; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 
 /* Small uppercase labels */
-.label, nav, dt, label, .button, .when, .next {
+.label, nav, dt, label, .button, .next {
   font-family: var(--label);
   font-size: .72rem;
   font-weight: 500;
@@ -78,7 +78,7 @@ h3 { margin: 0 0 .15rem; font: 400 1.3rem/1.25 var(--display); }
 .next { padding: 1.1rem 1.6rem; }
 .next a { text-decoration: none; }
 .next a:hover { text-decoration: underline; }
-.next-right { grid-column: 8 / 12; justify-self: end; }
+.next-right { grid-column: 5 / 12; justify-self: end; }
 .next-center { grid-column: 1 / -1; justify-self: center; }
 
 /* Welcome */
@@ -91,21 +91,28 @@ h3 { margin: 0 0 .15rem; font: 400 1.3rem/1.25 var(--display); }
 .signature .amp { font: italic 300 1.15em var(--display); padding: 0 .1em; }
 
 /* Time-zone marks */
-.tz { width: .95em; height: .95em; margin-right: .3em; vertical-align: -.12em; }
-.tz-michigan { color: var(--slate); }
+.tz { display: inline-block; vertical-align: middle; }
+.tz-chicago { width: 2.1rem; height: 1.4rem; }
+.tz-michigan { width: 1.7rem; height: 1.7rem; color: var(--slate); }
 
 /* The Wedding Day */
 .day-tz { grid-column: 1 / 5; grid-row: 1; margin-top: 3rem; }
 .day-schedule { grid-column: 5 / 13; grid-row: 1 / 3; }
-.day-weather { grid-column: 1 / 5; grid-row: 2; }
-.day-notes { grid-column: 3 / 11; }
+.day-notes { grid-column: 1 / 5; grid-row: 2; }
+.day-notes .notes > div { grid-template-columns: 1fr; gap: .2rem; }
+.day-notes dt { padding-top: 0; }
 .schedule { list-style: none; margin: 0; padding: 0; }
-.schedule li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.3rem; padding: 1.05rem 0; border-bottom: 1px solid rgba(59, 13, 18, .18); }
-.schedule li:first-child { padding-top: 0; }
+.schedule-key, .schedule li { display: grid; grid-template-columns: 5.2rem 5.2rem 1fr; column-gap: .8rem; }
+.schedule-key { padding-bottom: .9rem; border-bottom: 1px solid var(--oxblood); }
+.schedule-key span { display: grid; justify-items: start; gap: .35rem; font: 500 .68rem var(--label); letter-spacing: .14em; text-transform: uppercase; }
+.schedule-key span:first-child { color: var(--cherry); }
+.schedule-key span:last-child { color: var(--slate); }
+.schedule li { padding: 1.05rem 0; border-bottom: 1px solid rgba(59, 13, 18, .18); }
+.t-chi, .t-mi { margin: .35rem 0 0; font: 500 .8rem var(--label); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.t-chi { color: var(--cherry); }
+.t-mi { color: var(--slate); }
 .schedule li:last-child { border-bottom: 0; padding-bottom: 0; }
-.when { margin: .3rem 0 0; display: grid; align-content: start; gap: .2rem; white-space: nowrap; color: var(--cherry); }
-.when .mi { color: var(--slate); }
-.schedule li p:not(.when) { margin: 0; }
+.schedule li div p { margin: 0; }
 
 /* Label-and-text rows */
 .notes { margin: 0; }
@@ -177,8 +184,10 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--s
   .next-center { align-self: center; }
   h2 { font-size: 1.8rem; }
   .big { font-size: 1.45rem; }
-  .schedule li, .notes > div { grid-template-columns: 1fr; gap: .3rem; }
-  .when { display: flex; gap: 1rem; margin: 0; }
+  .notes > div { grid-template-columns: 1fr; gap: .3rem; }
+  .schedule-key, .schedule li { grid-template-columns: 5rem 5rem 1fr; column-gap: .5rem; }
+  .schedule li > div { grid-column: 1 / -1; margin-top: .3rem; }
+  .t-chi, .t-mi { margin-top: 0; }
   dt { padding-top: 0; }
   .guest-search-form, .guest-response-card { grid-template-columns: 1fr; }
   .guest-search-form .button { justify-self: start; }

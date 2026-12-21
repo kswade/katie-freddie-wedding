@@ -13,14 +13,14 @@
   </head>
   <body class="page-day">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <symbol id="icon-chicago" viewBox="0 0 24 24"><polygon fill="#b3202f" points="12.0,2.0 14.3,8.0 20.7,7.0 16.6,12.0 20.7,17.0 14.3,16.0 12.0,22.0 9.7,16.0 3.3,17.0 7.4,12.0 3.3,7.0 9.7,8.0" /></symbol>
-      <symbol id="icon-michigan" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 21V8.5a4.25 4.25 0 0 1 8.5 0v3.2l1.4-1.8a1.9 1.9 0 0 1 3 2.3L15 18.2V21z" /></symbol>
+      <symbol id="icon-chicago" viewBox="0 0 36 24"><rect x=".5" y=".5" width="35" height="23" fill="#fff" stroke="#b9b2a8" /><rect x=".5" y="4" width="35" height="4" fill="#41b6e6" /><rect x=".5" y="16" width="35" height="4" fill="#41b6e6" /><g fill="#e4002b"><polygon points="6.00,8.90 6.67,10.83 8.68,10.45 7.35,12.00 8.68,13.55 6.67,13.17 6.00,15.10 5.33,13.17 3.32,13.55 4.65,12.00 3.32,10.45 5.32,10.83" /><polygon points="14.00,8.90 14.68,10.83 16.68,10.45 15.35,12.00 16.68,13.55 14.68,13.17 14.00,15.10 13.33,13.17 11.32,13.55 12.65,12.00 11.32,10.45 13.32,10.83" /><polygon points="22.00,8.90 22.68,10.83 24.68,10.45 23.35,12.00 24.68,13.55 22.68,13.17 22.00,15.10 21.32,13.17 19.32,13.55 20.65,12.00 19.32,10.45 21.32,10.83" /><polygon points="30.00,8.90 30.68,10.83 32.68,10.45 31.35,12.00 32.68,13.55 30.68,13.17 30.00,15.10 29.32,13.17 27.32,13.55 28.65,12.00 27.32,10.45 29.32,10.83" /></g></symbol>
+      <symbol id="icon-michigan" viewBox="0 0 24 24"><path fill="currentColor" d="M9 2C7 4 6 6 6 8c-1 2-2 4-1.5 7 .5 3 .5 5 1 7H18c.5-2 1.5-3.5 2-5.5 1-1.5 2-3.5 1.5-6-.5-1-1.5-1-2 0L18.5 13c-1-.5-2-1-2-2.5 0-2-1-4-2.5-5.5C12.5 3.5 11 2.5 9 2z" /></symbol>
     </svg>
     <header class="site-header">
       <a class="arch" href="index.html" aria-label="Katie and Freddie, home"><img src="assets/grand_beach_arch_transparent.png" alt="" /></a>
       <nav aria-label="Main navigation"><ul>
           <li><a href="index.html">Welcome</a></li>
-          <li><a href="wedding-day.html" aria-current="page">The Wedding Day</a></li>
+          <li><a href="wedding-day.html" aria-current="page">Wedding Details</a></li>
           <li><a href="travel-accommodations.html">Travel &amp; Stay</a></li>
           <li><a href="gifts.html">Gifts</a></li>
           <li><a href="rsvp.html">RSVP</a></li>
@@ -37,62 +37,66 @@
 
       <div class="collage">
         <section class="block block-powder day-tz">
-          <p>Everything happens on Saturday, all within the Village of Grand Beach.</p>
-          <p>Grand Beach is on Michigan time, an hour ahead of Chicago, so every time is written both ways: <span class="nowrap"><svg class="tz tz-chicago" aria-hidden="true"><use href="#icon-chicago" /></svg>Chicago</span> and <span class="nowrap"><svg class="tz tz-michigan" aria-hidden="true"><use href="#icon-michigan" /></svg>Michigan.</span></p>
+          <p>Please note that Grand Beach, MI is in Eastern Time, one hour <strong>ahead</strong> of Chicago. You’ll find both times listed.</p>
         </section>
 
         <section class="block block-cream day-schedule" aria-label="Saturday schedule">
+          <div class="schedule-key" aria-hidden="true"><span><svg class="tz tz-chicago" aria-hidden="true"><use href="#icon-chicago" /></svg>Chicago</span><span><svg class="tz tz-michigan" aria-hidden="true"><use href="#icon-michigan" /></svg>Michigan</span></div>
           <ol class="schedule">
             <li>
-              <p class="when"><span><svg class="tz tz-chicago" aria-hidden="true"><use href="#icon-chicago" /></svg>1:00 pm<span class="visually-hidden"> Chicago time</span></span><span class="mi"><svg class="tz tz-michigan" aria-hidden="true"><use href="#icon-michigan" /></svg>2:00 pm<span class="visually-hidden"> Michigan time</span></span></p>
+              <p class="t-chi">1:00 pm<span class="visually-hidden"> Chicago time,</span></p>
+              <p class="t-mi">2:00 pm<span class="visually-hidden"> Michigan time</span></p>
               <div><h3>Arrive, coffee and mingle</h3><p>Coffee made to order by our baristas while everyone arrives.</p></div>
             </li>
             <li>
-              <p class="when"><span><svg class="tz tz-chicago" aria-hidden="true"><use href="#icon-chicago" /></svg>2:00 pm<span class="visually-hidden"> Chicago time</span></span><span class="mi"><svg class="tz tz-michigan" aria-hidden="true"><use href="#icon-michigan" /></svg>3:00 pm<span class="visually-hidden"> Michigan time</span></span></p>
+              <p class="t-chi">2:00 pm<span class="visually-hidden"> Chicago time,</span></p>
+              <p class="t-mi">3:00 pm<span class="visually-hidden"> Michigan time</span></p>
               <div><h3>Ceremony</h3><p>About 30 minutes, in the backyard, overlooking the lake.</p></div>
             </li>
             <li>
-              <p class="when"><span><svg class="tz tz-chicago" aria-hidden="true"><use href="#icon-chicago" /></svg>2:30 pm<span class="visually-hidden"> Chicago time</span></span><span class="mi"><svg class="tz tz-michigan" aria-hidden="true"><use href="#icon-michigan" /></svg>3:30 pm<span class="visually-hidden"> Michigan time</span></span></p>
+              <p class="t-chi">2:30 pm<span class="visually-hidden"> Chicago time,</span></p>
+              <p class="t-mi">3:30 pm<span class="visually-hidden"> Michigan time</span></p>
               <div><h3>Cocktail hour</h3><p>Drinks and coffee in the backyard.</p></div>
             </li>
             <li>
-              <p class="when"><span><svg class="tz tz-chicago" aria-hidden="true"><use href="#icon-chicago" /></svg>4:00 pm<span class="visually-hidden"> Chicago time</span></span><span class="mi"><svg class="tz tz-michigan" aria-hidden="true"><use href="#icon-michigan" /></svg>5:00 pm<span class="visually-hidden"> Michigan time</span></span></p>
+              <p class="t-chi">4:00 pm<span class="visually-hidden"> Chicago time,</span></p>
+              <p class="t-mi">5:00 pm<span class="visually-hidden"> Michigan time</span></p>
               <div><h3>The parade to dinner</h3><p>A 6 minute walk behind our golf carts, with rides for anyone who needs one. WEAR COMFORTABLE SHOES.</p></div>
             </li>
             <li>
-              <p class="when"><span><svg class="tz tz-chicago" aria-hidden="true"><use href="#icon-chicago" /></svg>4:30 pm<span class="visually-hidden"> Chicago time</span></span><span class="mi"><svg class="tz tz-michigan" aria-hidden="true"><use href="#icon-michigan" /></svg>5:30 pm<span class="visually-hidden"> Michigan time</span></span></p>
+              <p class="t-chi">4:30 pm<span class="visually-hidden"> Chicago time,</span></p>
+              <p class="t-mi">5:30 pm<span class="visually-hidden"> Michigan time</span></p>
               <div><h3>Dinner at Village Hall</h3><p>Family-style, and short and sweet.</p></div>
             </li>
             <li>
-              <p class="when"><span><svg class="tz tz-chicago" aria-hidden="true"><use href="#icon-chicago" /></svg>6:00 pm<span class="visually-hidden"> Chicago time</span></span><span class="mi"><svg class="tz tz-michigan" aria-hidden="true"><use href="#icon-michigan" /></svg>7:00 pm<span class="visually-hidden"> Michigan time</span></span></p>
+              <p class="t-chi">6:00 pm<span class="visually-hidden"> Chicago time,</span></p>
+              <p class="t-mi">7:00 pm<span class="visually-hidden"> Michigan time</span></p>
               <div><h3>Back to the yard</h3><p>In time for sunset.</p></div>
             </li>
             <li>
-              <p class="when"><span><svg class="tz tz-chicago" aria-hidden="true"><use href="#icon-chicago" /></svg>6:30 pm<span class="visually-hidden"> Chicago time</span></span><span class="mi"><svg class="tz tz-michigan" aria-hidden="true"><use href="#icon-michigan" /></svg>7:30 pm<span class="visually-hidden"> Michigan time</span></span></p>
+              <p class="t-chi">6:30 pm<span class="visually-hidden"> Chicago time,</span></p>
+              <p class="t-mi">7:30 pm<span class="visually-hidden"> Michigan time</span></p>
               <div><h3>Sunset, then dancing</h3><p>Music we love, and quieter spots to sit and talk.</p></div>
             </li>
             <li>
-              <p class="when"><span><svg class="tz tz-chicago" aria-hidden="true"><use href="#icon-chicago" /></svg>10:00 pm<span class="visually-hidden"> Chicago time</span></span><span class="mi"><svg class="tz tz-michigan" aria-hidden="true"><use href="#icon-michigan" /></svg>11:00 pm<span class="visually-hidden"> Michigan time</span></span></p>
+              <p class="t-chi">10:00 pm<span class="visually-hidden"> Chicago time,</span></p>
+              <p class="t-mi">11:00 pm<span class="visually-hidden"> Michigan time</span></p>
               <div><h3>Afterparty</h3><p>A short walk to the Neighborhood Hotel.</p></div>
             </li>
           </ol>
         </section>
 
-        <section class="block block-cherry day-weather">
-          <p class="label">The weather</p>
-          <p class="big">Late September by the lake can be warm in the afternoon and chilly by sunset, so BRING A LAYER.</p>
-          <p>There’s also a sweater rack in the yard. If it rains, we’ll move indoors, so the day goes on either way.</p>
-        </section>
-
         <section class="block block-sage day-notes">
+          <h2>Good to know</h2>
           <dl class="notes">
+            <div><dt>Weather</dt><dd>Late September by the lake can be warm in the afternoon and chilly by sunset, so BRING A LAYER (there’s also a sweater rack in the yard). If it rains, we’ll move indoors, so the day goes on either way.</dd></div>
             <div><dt>What to wear</dt><dd>Garden party: dresses, jumpsuits, suits with or without a tie. You’ll be on grass and walking a few blocks.</dd></div>
             <div><dt>Need a ride?</dt><dd>Golf carts carry anyone who’d rather not walk to dinner, no need to ask ahead.</dd></div>
             <div><dt>Food</dt><dd>Dinner is family-style. Tell us about any dietary needs on your <a href="rsvp.html">RSVP</a>.</dd></div>
           </dl>
         </section>
 
-        <p class="block block-cherry next next-right"><a href="travel-accommodations.html">Travel &amp; Stay <span aria-hidden="true">→</span></a></p>
+        <p class="block block-cherry next next-right"><a href="travel-accommodations.html">How to get there &amp; where to stay <span aria-hidden="true">→</span></a></p>
       </div>
     </main>
 
