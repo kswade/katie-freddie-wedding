@@ -3,7 +3,7 @@
 A small static wedding website designed for GitHub Pages. The site has five pages, following the wedding website content plan:
 
 - `index.html`: Welcome (thank-you note and home-movie clip)
-- `wedding-day.html`: Wedding Details (Saturday's schedule in Chicago and Michigan time, plus good-to-know notes)
+- `wedding-day.html`: Wedding Details (Saturday's schedule in Chicago and Michigan time)
 - `travel-accommodations.html`: Travel & Stay (the drive, parking, bus, hotel, Airbnb and Vrbo)
 - `good-to-know.html`: Good to Know (weather, what to wear, rides, food and gifts)
 - `gifts.html`: forwards old links to Good to Know
