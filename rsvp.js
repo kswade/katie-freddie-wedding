@@ -69,7 +69,7 @@ searchForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  searchMessage.textContent = "Select your invitation to continue.";
+    searchMessage.textContent = "Select your invitation to continue.";
   if (currentGroups.length === 1) {
     openGroup(currentGroups[0]);
     return;
@@ -77,7 +77,7 @@ searchForm.addEventListener("submit", async (event) => {
 
   for (const group of currentGroups) {
     const card = makeElement("article", "household-choice");
-    const heading = group.household_nickname || group.household_last_name || "Household invitation";
+    const heading = group.household_nickname || group.household_last_name || "Invitation";
     card.append(makeElement("h3", "", heading));
     card.append(makeElement("p", "", group.guests.map(displayName).join(" · ")));
     const choose = makeElement("button", "text-button", "This is my invitation →");
@@ -96,7 +96,7 @@ function openGroup(group) {
   const form = makeElement("form", "guest-response-form");
   const panel = makeElement("section", "rsvp-form-panel guest-response-panel");
   panel.append(makeElement("p", "eyebrow", submittedGuests.length ? "HOUSEHOLD RESPONSES" : "REPLY FOR EACH GUEST"));
-  panel.append(makeElement("h2", "", group.household_nickname || group.household_last_name || "Your household"));
+  panel.append(makeElement("h2", "", group.household_nickname || group.household_last_name || "Your invitation"));
   const intro = submittedGuests.length === group.guests.length
     ? "These guests have already submitted their RSVP. Contact us if anything needs to change."
     : submittedGuests.length
@@ -137,7 +137,7 @@ function openGroup(group) {
       rehearsalLabel.append(rehearsalSelect);
     }
 
-    const dietaryLabel = makeElement("label", "", "Dietary restrictions");
+    const dietaryLabel = makeElement("label", "", "We will be serving dinner family-style. Please list any dietary restrictions and we’ll do our best to accommodate.");
     const dietaryInput = document.createElement("textarea");
     dietaryInput.name = "dietary_restriction";
     dietaryInput.rows = 2;
@@ -157,7 +157,7 @@ function openGroup(group) {
     const message = makeElement("p", "form-message");
     message.setAttribute("role", "status");
     message.setAttribute("aria-live", "polite");
-    const submit = makeElement("button", "button", "Submit household RSVP →");
+    const submit = makeElement("button", "button", "Submit RSVP →");
     submit.type = "submit";
     form.append(message, submit);
     panel.append(form);
@@ -192,7 +192,7 @@ function openGroup(group) {
         return;
       }
 
-      message.textContent = "Thank you! Your household RSVP has been saved.";
+      message.textContent = "Thank you! Your RSVP has been sent.";
       submit.textContent = "RSVP submitted ✓";
       form.querySelectorAll("input, select, textarea, button").forEach((control) => { control.disabled = true; });
     });
@@ -219,8 +219,8 @@ function makeResponseSelect(name, required) {
   select.name = name;
   select.required = required;
   const choices = required
-    ? [["", "Select a response"], ["true", "Joyfully accepts"], ["false", "Unable to attend"]]
-    : [["", "No response / not invited"], ["true", "Joyfully accepts"], ["false", "Unable to attend"]];
+    ? [["", "Select a response"], ["true", "Will attend"], ["false", "Unable to attend"]]
+    : [["", "No response / not invited"], ["true", "Will attend"], ["false", "Unable to attend"]];
   for (const [value, label] of choices) {
     const option = document.createElement("option");
     option.value = value;
