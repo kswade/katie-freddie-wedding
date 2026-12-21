@@ -6,7 +6,8 @@
 --
 -- One answer per invitation: a household answers once (household_id), and a
 -- guest invited on their own (no household) answers once (guest_id).
--- Guests can come back and update their answers until you take the page down.
+-- Like the RSVP, answers can't be changed once sent: guests who come back see
+-- what they answered and are asked to email you about any change.
 
 create table if not exists public.plan_survey (
   survey_id bigint generated always as identity primary key,
@@ -105,8 +106,8 @@ as $function$
   order by match_key, member.guest_id;
 $function$;
 
--- Save (or update) one invitation's answers. The name typed into the lookup
--- must belong to that invitation, so a guest can only answer for their own.
+-- Save one invitation's answers, once. The name typed into the lookup must
+-- belong to that invitation, so a guest can only answer for their own.
 create or replace function public.submit_plan_survey(
   p_first_name text,
   p_last_name text,
@@ -123,6 +124,7 @@ security definer
 set search_path = ''
 as $function$
 declare
+  inserted_count integer;
   clean_notes text := nullif(btrim(coalesce(p_notes, '')), '');
   stay text := p_stay_overnight;
   bus text := p_coach_bus;
@@ -169,22 +171,17 @@ begin
     insert into public.plan_survey (household_id, attending, stay_overnight, coach_bus, notes)
     values (p_household_id, p_attending, stay, bus, clean_notes)
     on conflict (household_id) where household_id is not null
-    do update set
-      attending = excluded.attending,
-      stay_overnight = excluded.stay_overnight,
-      coach_bus = excluded.coach_bus,
-      notes = excluded.notes,
-      updated_at = now();
+    do nothing;
   else
     insert into public.plan_survey (guest_id, attending, stay_overnight, coach_bus, notes)
     values (p_guest_id, p_attending, stay, bus, clean_notes)
     on conflict (guest_id) where guest_id is not null
-    do update set
-      attending = excluded.attending,
-      stay_overnight = excluded.stay_overnight,
-      coach_bus = excluded.coach_bus,
-      notes = excluded.notes,
-      updated_at = now();
+    do nothing;
+  end if;
+
+  get diagnostics inserted_count = row_count;
+  if inserted_count <> 1 then
+    raise exception 'This invitation has already answered. Email katiefreddiewedding@gmail.com to request a change.';
   end if;
 end;
 $function$;

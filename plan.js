@@ -1,19 +1,20 @@
 import { supabase } from "./supabase-client.js";
 
 // COPY: the messages guests see while using the Help Us Plan form. Edit the words inside the quotes.
+// Where there are two versions, the first is for an invitation with one person, the second for two or more.
 const PLAN_COPY = {
   searching: "Looking for your invitation…",
   lookupError: "We couldn’t look up that invitation right now. Please try again in a moment.",
   notFound: "Hmm, we couldn’t find you. Try your name exactly as it’s written on your save-the-date, or email us at katiefreddiewedding@gmail.com and we’ll help.",
   chooseInvitation: "Select your invitation to continue.",
-  chooseButton: "This is us →",
-  intro: "One answer for everyone on your invitation. Nothing here is final, so just tell us what you’re thinking.",
-  alreadyAnswered: "Thanks, we already have your answers! Change anything below and send it again if your plans change.",
+  chooseButton: ["This is me →", "This is us →"],
+  intro: ["Nothing here is final, so just tell us what you’re thinking.", "One answer for everyone on your invitation. Nothing here is final, so just tell us what you’re thinking."],
+  alreadyAnswered: "Thanks, we already have your answers! If your plans change, just email us at ",
   saving: "Saving…",
-  saveError: "We couldn’t save your answers. Please try again, or email us at katiefreddiewedding@gmail.com.",
+  saveError: "We couldn’t save your answers. If you’ve already answered, email us at katiefreddiewedding@gmail.com.",
   confirmation: "Thank you! This helps us so much. Keep an eye out for your invitation and the RSVP.",
-  submitButton: "Send our answers",
-  updateButton: "Update our answers",
+  submitButton: ["Send my answers", "Send our answers"],
+  sentButton: "Answers sent ✓",
 };
 
 // COPY: the questions and their choices. Change the words, but leave each value: "..." as it is.
@@ -24,7 +25,7 @@ const QUESTIONS = [
     choices: [
       { value: "yes", label: "Planning on it!" },
       { value: "unsure", label: "Not sure yet" },
-      { value: "no", label: "Sadly, we can’t make it" },
+      { value: "no", label: ["Sadly, I can’t make it", "Sadly, we can’t make it"] },
     ],
   },
   {
@@ -33,7 +34,7 @@ const QUESTIONS = [
     choices: [
       { value: "yes", label: "Yes" },
       { value: "maybe", label: "Maybe" },
-      { value: "no", label: "No, we’ll head home that night" },
+      { value: "no", label: ["No, I’ll head home that night", "No, we’ll head home that night"] },
     ],
     onlyIfComing: true,
   },
@@ -43,11 +44,16 @@ const QUESTIONS = [
     choices: [
       { value: "yes", label: "Yes" },
       { value: "maybe", label: "Maybe" },
-      { value: "no", label: "No, we’ll drive" },
+      { value: "no", label: ["No, I’ll drive", "No, we’ll drive"] },
     ],
     onlyIfComing: true,
   },
 ];
+
+// Picks the one-person or the two-or-more version of a message.
+function forGroup(copy, group) {
+  return Array.isArray(copy) ? copy[group.guests.length === 1 ? 0 : 1] : copy;
+}
 
 const searchForm = document.querySelector("#guest-search");
 const searchMessage = document.querySelector("#search-message");
@@ -129,7 +135,7 @@ searchForm.addEventListener("submit", async (event) => {
     const card = makeElement("article", "household-choice");
     card.append(makeElement("h3", "", group.household_nickname || group.household_last_name || "Invitation"));
     card.append(makeElement("p", "", group.guests.map(displayName).join(" · ")));
-    const choose = makeElement("button", "text-button", PLAN_COPY.chooseButton);
+    const choose = makeElement("button", "text-button", forGroup(PLAN_COPY.chooseButton, group));
     choose.type = "button";
     choose.addEventListener("click", () => openGroup(group));
     card.append(choose);
@@ -144,10 +150,30 @@ function openGroup(group) {
   const panel = makeElement("section", "guest-response-panel");
   panel.append(makeElement("h2", "", group.household_nickname || group.household_last_name || "Your invitation"));
   panel.append(makeElement("p", "plan-names", group.guests.map(displayName).join(" · ")));
-  panel.append(makeElement("p", "form-intro", group.answers ? PLAN_COPY.alreadyAnswered : PLAN_COPY.intro));
 
+  // Already answered: show the answers, read-only, like the RSVP.
+  if (group.answers) {
+    const note = makeElement("p", "form-intro", PLAN_COPY.alreadyAnswered);
+    const contactLink = makeElement("a", "", "katiefreddiewedding@gmail.com");
+    contactLink.href = "mailto:katiefreddiewedding@gmail.com";
+    note.append(contactLink, document.createTextNode("."));
+    panel.append(note);
+    const summary = makeElement("div", "plan-summary");
+    for (const q of QUESTIONS) {
+      const chosen = q.choices.find((choice) => choice.value === group.answers[q.name]);
+      if (!chosen) continue;
+      const row = makeElement("p", "submitted-response-line");
+      row.append(makeElement("strong", "", `${q.question} `), document.createTextNode(forGroup(chosen.label, group)));
+      summary.append(row);
+    }
+    panel.append(summary);
+    planEditor.append(panel);
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+
+  panel.append(makeElement("p", "form-intro", forGroup(PLAN_COPY.intro, group)));
   const form = makeElement("form", "plan-form");
-  const saved = group.answers ?? {};
   const followUps = [];
 
   for (const q of QUESTIONS) {
@@ -160,8 +186,7 @@ function openGroup(group) {
       input.type = "radio";
       input.name = q.name;
       input.value = choice.value;
-      input.checked = saved[q.name] === choice.value;
-      label.append(input, makeElement("span", "", choice.label));
+      label.append(input, makeElement("span", "", forGroup(choice.label, group)));
       options.append(label);
     }
     fieldset.append(options);
@@ -187,7 +212,7 @@ function openGroup(group) {
   const message = makeElement("p", "form-message");
   message.setAttribute("role", "status");
   message.setAttribute("aria-live", "polite");
-  const submit = makeElement("button", "button button-solid", group.answers ? PLAN_COPY.updateButton : PLAN_COPY.submitButton);
+  const submit = makeElement("button", "button button-solid", forGroup(PLAN_COPY.submitButton, group));
   submit.type = "submit";
   form.append(message, submit);
 
@@ -210,14 +235,15 @@ function openGroup(group) {
       p_notes: null,
     });
 
-    submit.disabled = false;
     if (error) {
       message.textContent = PLAN_COPY.saveError;
       console.error("Survey submission failed", error);
+      submit.disabled = false;
       return;
     }
     message.textContent = PLAN_COPY.confirmation;
-    submit.textContent = PLAN_COPY.updateButton;
+    submit.textContent = PLAN_COPY.sentButton;
+    form.querySelectorAll("input, button").forEach((control) => { control.disabled = true; });
   });
 
   panel.append(form);

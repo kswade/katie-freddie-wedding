@@ -241,3 +241,4 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--s
 .plan-choice input:focus-visible + span { outline: 2px solid var(--slate); outline-offset: 2px; }
 .plan-form > .button { justify-self: start; }
 .plan-form .form-message { margin: 0; }
+.plan-choice input:disabled + span { cursor: default; }

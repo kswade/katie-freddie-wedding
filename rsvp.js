@@ -1,6 +1,7 @@
 import { supabase } from "./supabase-client.js";
 
 // COPY: the messages guests see while using the RSVP form. Edit the words inside the quotes.
+// Where there are two versions, the first is for an invitation with one person, the second for two or more.
 const RSVP_COPY = {
   searching: "Looking for your invitation…",
   lookupError: "We couldn’t look up that invitation right now. Please try again in a moment.",
@@ -9,11 +10,11 @@ const RSVP_COPY = {
   saving: "Saving your responses…",
   saveError: "We couldn’t save this RSVP. If it has already been submitted, contact Katie & Freddie at katiefreddiewedding@gmail.com to request a change.",
   confirmation: "Thank you! Your RSVP is in, and we can’t wait to see you in Grand Beach.",
-  chooseButton: "This is us →",
-  replyIntro: "Please reply for each person below. The rehearsal dinner question only shows up for those invited to it.",
+  chooseButton: ["This is me →", "This is us →"],
+  replyIntro: ["Please reply below.", "Please reply for each person below. The rehearsal dinner question only shows up for those invited to it."],
   someReplied: "Some of you have already replied (those answers are below). Please reply for everyone else.",
-  allReplied: "Everyone here has already replied. If anything needs to change, just email us.",
-  submitButton: "Send our reply",
+  allReplied: ["You’ve already replied. If anything needs to change, just email us.", "Everyone here has already replied. If anything needs to change, just email us."],
+  submitButton: ["Send my reply", "Send our reply"],
 };
 
 const searchForm = document.querySelector("#guest-search");
@@ -22,6 +23,11 @@ const householdResults = document.querySelector("#household-results");
 const rsvpEditor = document.querySelector("#rsvp-editor");
 
 let currentGroups = [];
+
+// Picks the one-person or the two-or-more version of a message.
+function forGroup(copy, group) {
+  return Array.isArray(copy) ? copy[group.guests.length === 1 ? 0 : 1] : copy;
+}
 
 function makeElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -101,7 +107,7 @@ searchForm.addEventListener("submit", async (event) => {
     const heading = group.household_nickname || group.household_last_name || "Invitation";
     card.append(makeElement("h3", "", heading));
     card.append(makeElement("p", "", group.guests.map(displayName).join(" · ")));
-    const choose = makeElement("button", "text-button", RSVP_COPY.chooseButton);
+    const choose = makeElement("button", "text-button", forGroup(RSVP_COPY.chooseButton, group));
     choose.type = "button";
     choose.addEventListener("click", () => openGroup(group));
     card.append(choose);
@@ -118,10 +124,10 @@ function openGroup(group) {
   const panel = makeElement("section", "rsvp-form-panel guest-response-panel");
   panel.append(makeElement("h2", "", group.household_nickname || group.household_last_name || "Your invitation"));
   const intro = submittedGuests.length === group.guests.length
-    ? RSVP_COPY.allReplied
+    ? forGroup(RSVP_COPY.allReplied, group)
     : submittedGuests.length
       ? RSVP_COPY.someReplied
-      : RSVP_COPY.replyIntro;
+      : forGroup(RSVP_COPY.replyIntro, group);
   panel.append(makeElement("p", "form-intro", intro));
 
   for (const guest of group.guests) {
@@ -179,7 +185,7 @@ function openGroup(group) {
     const message = makeElement("p", "form-message");
     message.setAttribute("role", "status");
     message.setAttribute("aria-live", "polite");
-    const submit = makeElement("button", "button", RSVP_COPY.submitButton);
+    const submit = makeElement("button", "button", forGroup(RSVP_COPY.submitButton, group));
     submit.type = "submit";
     form.append(message, submit);
     panel.append(form);
