@@ -1,13 +1,23 @@
 # Katie & Freddie Wedding Website
 
-A small static wedding website designed for GitHub Pages. The site has three pages:
+A small static wedding website designed for GitHub Pages. The site has five pages, following the wedding website content plan:
 
-- `index.html` — Wedding Weekend schedule
-- `travel-accommodations.html` — travel and places to stay
-- `rsvp.html` — RSVP information and form link
-- `supabase-config.js` and `supabase-client.js` — browser-safe Supabase client setup
+- `index.html`: Welcome (thank-you note and home-movie clip)
+- `wedding-day.html`: The Wedding Day (Saturday's schedule in Chicago and Michigan time, plus good-to-know notes)
+- `travel-accommodations.html`: Travel & Stay (the drive, parking, bus, hotel, Airbnb and Vrbo)
+- `gifts.html`: Gifts
+- `rsvp.html`: RSVP form, with `rsvp.js` handling the lookup and replies
+- `supabase-config.js` and `supabase-client.js`: browser-safe Supabase client setup
 
-Edit the relevant HTML page to add your dates, venues, travel details, and RSVP link. Adjust colors and layout in `styles.css`.
+## Editing the copy
+
+Each page's text sits between `<main>` and `</main>`, marked with a `COPY` comment. Change the words and leave the tags around them. Placeholders still to fill in are in square brackets, such as `[DATE]` on the RSVP page and the drive and parking notes on Travel & Stay.
+
+- The messages the RSVP form shows (searching, "we couldn't find you", the confirmation) are in `RSVP_COPY` at the top of `rsvp.js`.
+- On `rsvp.html`, keep the `id="..."` attributes as they are: the form needs them.
+- The home-movie clip, hotel booking link and a honeymoon fund line each have a commented-out snippet ready to switch on where they go.
+
+Colors and layout live in `styles.css`.
 
 ## Publish with GitHub Pages
 

@@ -9,23 +9,28 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261221-serif" />
+    <link rel="stylesheet" href="styles.css?v=20261221-five-pages" />
   </head>
   <body>
     <header class="site-header">
       <a class="brand-mark" href="index.html" aria-label="Katie and Freddie, home"><img src="assets/grand_beach_arch_transparent.png" alt="Sketch of the wedding arch at Grand Beach" /></a>
       <nav aria-label="Main navigation">
-        <a href="index.html">Wedding Weekend</a>
-        <a href="travel-accommodations.html">Travel &amp; Accommodations</a>
+        <a href="index.html">Welcome</a>
+        <a href="wedding-day.html">The Wedding Day</a>
+        <a href="travel-accommodations.html">Travel &amp; Stay</a>
+        <a href="gifts.html">Gifts</a>
         <a class="nav-rsvp active" aria-current="page" href="rsvp.html">RSVP</a>
       </nav>
     </header>
 
+    <!-- COPY: page text is between <main> and </main>. The messages the form shows while you use it
+         (searching, "we couldn't find you", confirmation) are at the top of rsvp.js, in RSVP_COPY.
+         Keep the id="..." attributes as they are: the RSVP form needs them. -->
     <main>
       <section class="page-hero rsvp-hero">
         <p class="eyebrow">KINDLY REPLY BY [DATE]</p>
         <h1>Will you<br /><span>join us?</span></h1>
-        <p class="page-lede">We’d love to celebrate together. Enter your first and last name to find your invitation and reply for each guest.</p>
+        <p class="page-lede">Type your first and last name to find your invitation, then reply for everyone on it. The names on your invitation are exactly who we’ve invited.</p>
       </section>
       <section class="rsvp-app" aria-labelledby="rsvp-form-heading">
         <div class="rsvp-form-panel">
@@ -44,10 +49,10 @@
       <section class="rsvp-help">
         <p class="eyebrow">A QUICK NOTE</p>
         <h2>Questions about your RSVP?</h2>
-        <p>Email us at katiefreddiewedding@gmail.com for any questions.</p>
+        <p>Email us at <a href="mailto:katiefreddiewedding@gmail.com">katiefreddiewedding@gmail.com</a> and we’ll sort it out.</p>
       </section>
     </main>
-    <footer><span>Katie &amp; Freddie</span><a href="index.html">Wedding Weekend →</a></footer>
-    <script type="module" src="rsvp.js?v=20261221-copy-1"></script>
+    <footer><span>Katie &amp; Freddie</span><a href="index.html">Welcome →</a></footer>
+    <script type="module" src="rsvp.js?v=20261221-five-pages"></script>
   </body>
 </html>

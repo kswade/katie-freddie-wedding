@@ -1,5 +1,16 @@
 import { supabase } from "./supabase-client.js";
 
+// COPY: the messages guests see while using the RSVP form. Edit the words inside the quotes.
+const RSVP_COPY = {
+  searching: "Looking for your invitation…",
+  lookupError: "We couldn’t look up that invitation right now. Please try again in a moment.",
+  notFound: "Hmm, we couldn’t find you. Try your name exactly as it’s written on your invitation, or email us at katiefreddiewedding@gmail.com and we’ll help.",
+  chooseInvitation: "Select your invitation to continue.",
+  saving: "Saving your responses…",
+  saveError: "We couldn’t save this RSVP. If it has already been submitted, contact Katie & Freddie at katiefreddiewedding@gmail.com to request a change.",
+  confirmation: "Thank you! Your RSVP is in, and we can’t wait to see you in Grand Beach.",
+};
+
 const searchForm = document.querySelector("#guest-search");
 const searchMessage = document.querySelector("#search-message");
 const householdResults = document.querySelector("#household-results");
@@ -49,7 +60,7 @@ searchForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   householdResults.replaceChildren();
   rsvpEditor.replaceChildren();
-  searchMessage.textContent = "Looking for your invitation…";
+  searchMessage.textContent = RSVP_COPY.searching;
 
   const formData = new FormData(searchForm);
   const { data, error } = await supabase.rpc("lookup_wedding_household", {
@@ -58,18 +69,18 @@ searchForm.addEventListener("submit", async (event) => {
   });
 
   if (error) {
-    searchMessage.textContent = "We couldn’t look up that invitation right now. Please try again in a moment.";
+    searchMessage.textContent = RSVP_COPY.lookupError;
     console.error("Household lookup failed", error);
     return;
   }
 
   currentGroups = groupGuests(data ?? []);
   if (currentGroups.length === 0) {
-    searchMessage.textContent = "We couldn’t find an invitation with that name. Check the spelling or contact us for help.";
+    searchMessage.textContent = RSVP_COPY.notFound;
     return;
   }
 
-    searchMessage.textContent = "Select your invitation to continue.";
+  searchMessage.textContent = RSVP_COPY.chooseInvitation;
   if (currentGroups.length === 1) {
     openGroup(currentGroups[0]);
     return;
@@ -164,7 +175,7 @@ function openGroup(group) {
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      message.textContent = "Saving your responses…";
+      message.textContent = RSVP_COPY.saving;
       submit.disabled = true;
 
       const answerCards = [...form.querySelectorAll("fieldset.guest-response-card")];
@@ -186,13 +197,13 @@ function openGroup(group) {
       });
 
       if (error) {
-        message.textContent = "We couldn’t save this RSVP. If it has already been submitted, contact Katie & Freddie at katiefreddiewedding@gmail.com to request a change.";
+        message.textContent = RSVP_COPY.saveError;
         console.error("RSVP submission failed", error);
         submit.disabled = false;
         return;
       }
 
-      message.textContent = "Thank you! Your RSVP has been sent.";
+      message.textContent = RSVP_COPY.confirmation;
       submit.textContent = "RSVP submitted ✓";
       form.querySelectorAll("input, select, textarea, button").forEach((control) => { control.disabled = true; });
     });
