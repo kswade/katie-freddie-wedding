@@ -20,6 +20,13 @@ function displayName(guest) {
     .join(" ");
 }
 
+function hasSavedRsvp(guest) {
+  return guest.rsvp_id !== null && guest.rsvp_id !== undefined
+    || typeof guest.wedding_rsvp === "boolean"
+    || typeof guest.rehearsal_rsvp === "boolean"
+    || Boolean(guest.dietary_restriction);
+}
+
 function groupGuests(rows) {
   const groups = new Map();
   for (const row of rows) {
@@ -84,8 +91,8 @@ searchForm.addEventListener("submit", async (event) => {
 function openGroup(group) {
   householdResults.replaceChildren();
   rsvpEditor.replaceChildren();
-  const submittedGuests = group.guests.filter((guest) => guest.rsvp_id !== null && guest.rsvp_id !== undefined);
-  const pendingGuests = [];
+  const submittedGuests = group.guests.filter(hasSavedRsvp);
+  const pendingGuests = group.guests.filter((guest) => !hasSavedRsvp(guest));
   const form = makeElement("form", "guest-response-form");
   const panel = makeElement("section", "rsvp-form-panel guest-response-panel");
   panel.append(makeElement("p", "eyebrow", submittedGuests.length ? "HOUSEHOLD RESPONSES" : "REPLY FOR EACH GUEST"));
@@ -98,7 +105,7 @@ function openGroup(group) {
   panel.append(makeElement("p", "form-intro", intro));
 
   for (const guest of group.guests) {
-    if (guest.rsvp_id !== null && guest.rsvp_id !== undefined) {
+    if (hasSavedRsvp(guest)) {
       const submittedCard = makeElement("article", "guest-response-card submitted-guest-card");
       submittedCard.append(makeElement("h3", "", displayName(guest)));
       appendResponseSummary(submittedCard, "Wedding celebration", attendanceLabel(guest.wedding_rsvp));
@@ -179,7 +186,7 @@ function openGroup(group) {
       });
 
       if (error) {
-        message.textContent = "We couldn’t save your RSVP. It may already have been submitted. Contact us if you need help.";
+        message.textContent = "We couldn’t save this RSVP. If it has already been submitted, contact Katie & Freddie at katiefreddiewedding@gmail.com to request a change.";
         console.error("RSVP submission failed", error);
         submit.disabled = false;
         return;
