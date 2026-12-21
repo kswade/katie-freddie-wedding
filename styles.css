@@ -11,7 +11,7 @@
   --sage: #e6e9e1;
   --blue-wash: #e6ebf2;
   --serif: "Cormorant Garamond", Georgia, serif;
-  --sans: "Lato", Arial, sans-serif;
+  --body-font: "Lora", Georgia, serif;
 }
 
 * { box-sizing: border-box; }
@@ -27,7 +27,7 @@ body {
   background-repeat: no-repeat;
   background-size: cover;
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--body-font);
   line-height: 1.7;
 }
 a { color: inherit; }
@@ -104,7 +104,7 @@ h3 { font: 500 1.8rem/1.1 var(--serif); margin-bottom: .4rem; }
 .rsvp-form-panel h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .guest-search-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: end; }
 .guest-search-form label, .guest-response-card label { display: grid; gap: .4rem; color: var(--ink); font-size: .76rem; font-weight: 600; }
-.guest-search-form input, .guest-response-card input, .guest-response-card select, .guest-response-card textarea { width: 100%; min-height: 46px; border: 1px solid #bbc3b7; border-radius: 0; padding: .7rem .75rem; background: var(--paper); color: var(--ink); font: 400 .9rem var(--sans); }
+.guest-search-form input, .guest-response-card input, .guest-response-card select, .guest-response-card textarea { width: 100%; min-height: 46px; border: 1px solid #bbc3b7; border-radius: 0; padding: .7rem .75rem; background: var(--paper); color: var(--ink); font: 400 .9rem var(--body-font); }
 .guest-response-card textarea { resize: vertical; }
 .guest-search-form .button { min-height: 46px; border: 0; cursor: pointer; white-space: nowrap; font-family: inherit; }
 .form-message { min-height: 1.5em; margin: 1rem 0 0; color: var(--muted); font-size: .82rem; }
@@ -112,7 +112,7 @@ h3 { font: 500 1.8rem/1.1 var(--serif); margin-bottom: .4rem; }
 .household-choice { padding: 1.5rem; background: rgba(230, 233, 225, .9); }
 .household-choice h3 { font-size: 1.35rem; }
 .household-choice p, .form-intro { color: var(--muted); font-size: .82rem; }
-.text-button { border: 0; border-bottom: 1px solid var(--purple); background: none; padding: .35rem 0; color: var(--ink); font: 600 .76rem var(--sans); cursor: pointer; }
+.text-button { border: 0; border-bottom: 1px solid var(--purple); background: none; padding: .35rem 0; color: var(--ink); font: 600 .86rem var(--body-font); cursor: pointer; }
 .guest-response-panel { margin-top: 1rem; }
 .guest-response-form { display: grid; gap: 1rem; }
 .guest-response-card { margin: 0; padding: 1.5rem; border: 1px solid rgba(43, 55, 41, .22); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: rgba(255, 255, 255, .42); }
@@ -124,7 +124,7 @@ h3 { font: 500 1.8rem/1.1 var(--serif); margin-bottom: .4rem; }
 .submitted-response-line strong { color: var(--ink); }
 .guest-response-card legend { padding: 0 .35rem; font: 500 1.45rem var(--serif); }
 .guest-response-card label:last-child { grid-column: 1 / -1; }
-.guest-response-form > .button { width: fit-content; border: 0; cursor: pointer; font: 500 .76rem var(--sans); }
+.guest-response-form > .button { width: fit-content; border: 0; cursor: pointer; font: 500 .8rem var(--body-font); }
 .guest-response-form > .button:disabled { opacity: .65; cursor: default; }
 .closing { padding: 5rem 1rem; text-align: center; background: rgba(230, 235, 242, .9); }
 .closing h2 { margin-bottom: .5rem; }
