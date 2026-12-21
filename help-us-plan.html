@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbf2e7" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <meta name="description" content="Help Katie and Freddie plan their wedding weekend." />
+    <title>Help Us Plan · Katie &amp; Freddie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter+Tight:wght@400;500&family=Homemade+Apple&family=VT323&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261221-v7" />
+  </head>
+  <body class="page-plan">
+    <header class="site-header">
+      <a class="arch" href="index.html" aria-label="Katie and Freddie, home"><img src="assets/grand_beach_arch_transparent.png" alt="" /></a>
+      <nav aria-label="Main navigation"><ul>
+          <li><a href="index.html">Welcome</a></li>
+          <li><a href="wedding-day.html">Wedding Details</a></li>
+          <li><a href="travel-accommodations.html">Travel &amp; Stay</a></li>
+          <li><a href="good-to-know.html">Good to Know</a></li>
+          <li><a href="help-us-plan.html" aria-current="page">Help Us Plan</a></li>
+          <li><a href="rsvp.html">RSVP</a></li>
+      </ul></nav>
+    </header>
+
+    <!-- COPY: everything between <main> and </main> is the page's text. Change the words; leave the tags around them.
+         Each <section class="block ..."> is one colored block on the painting. -->
+    <main>
+      <div class="hero">
+        <p class="label">This isn’t your RSVP, just a quick heads-up</p>
+        <h1>Help Us Plan</h1>
+      </div>
+
+      <div class="collage">
+        <!-- The questions and the messages the form shows are at the top of plan.js.
+             Keep every id="..." as it is: the form needs them. -->
+        <section class="block block-cream plan-app" aria-labelledby="plan-form-heading">
+          <p class="big">We’d love a quick heads-up on your plans so we can book hotel rooms and a coach bus from Chicago.</p>
+          <p>It only takes a minute, and nothing is final. Formal invitations and the RSVP will follow in [MONTH].</p>
+          <h2 id="plan-form-heading">Find your invitation</h2>
+          <form id="guest-search" class="guest-search-form">
+            <label>First name <input name="first_name" autocomplete="given-name" required maxlength="100" /></label>
+            <label>Last name <input name="last_name" autocomplete="family-name" required maxlength="100" /></label>
+            <button class="button button-solid" type="submit">Find us</button>
+          </form>
+          <p class="form-message" id="search-message" role="status" aria-live="polite"></p>
+          <div id="household-results" class="household-results" aria-live="polite"></div>
+          <div id="plan-editor" class="rsvp-editor"></div>
+        </section>
+
+        <section class="block block-powder rsvp-help">
+          <p class="label">Questions?</p>
+          <p>Something isn’t working, or your plans changed? Email us at <a href="mailto:katiefreddiewedding@gmail.com">katiefreddiewedding@gmail.com</a>.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="signature">Katie <span class="amp">&amp;</span> Freddie</p>
+      <p class="label">September 25, 2027 · Grand Beach, Michigan</p>
+    </footer>
+    <script type="module" src="plan.js?v=20261221-v7"></script>
+  </body>
+</html>

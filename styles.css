@@ -159,7 +159,7 @@ h2 + p { margin-bottom: 1.6rem; }
 .buttons { display: flex; gap: .8rem; margin-top: 1.1rem; }
 
 /* RSVP */
-.rsvp-app { grid-column: 2 / 12; }
+.rsvp-app, .plan-app { grid-column: 2 / 12; }
 .rsvp-help { grid-column: 7 / 12; }
 .guest-search-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1.4rem; align-items: end; margin-top: 1.8rem; }
 label { display: grid; gap: .35rem; color: var(--cherry); }
@@ -223,3 +223,22 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--s
 .page-welcome::before, .page-welcome::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .page-welcome::before { inset: -30px; background: #a9b6c8 url("assets/water-lilies-monet.jpg") center / cover; filter: blur(5px); }
 .page-welcome::after { background: rgba(251, 242, 231, .45); }
+
+/* Help Us Plan survey */
+.plan-app .big { max-width: 40rem; }
+.plan-app h2 { margin-top: 2.2rem; }
+.plan-names { margin: -.6rem 0 .4rem; color: var(--plum); }
+.plan-form { display: grid; gap: 1.6rem; margin-top: 1.4rem; }
+.plan-question { margin: 0; padding: 0; border: 0; min-width: 0; }
+.plan-question[hidden] { display: none; }
+.plan-question legend { padding: 0; margin-bottom: .7rem; font: 400 1.35rem/1.3 var(--display); }
+.plan-choices { display: flex; flex-wrap: wrap; gap: .6rem; }
+.plan-choice { display: block; position: relative; color: var(--oxblood); font: 400 1.05rem var(--text); letter-spacing: 0; text-transform: none; }
+.plan-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.plan-choice span { display: inline-block; padding: .55rem 1.1rem; border: 1px solid rgba(59, 13, 18, .45); cursor: pointer; }
+.plan-choice:hover span { border-color: var(--oxblood); }
+.plan-choice input:checked + span { background: var(--cherry); border-color: var(--cherry); color: var(--cream); }
+.plan-choice input:focus-visible + span { outline: 2px solid var(--slate); outline-offset: 2px; }
+.plan-notes { display: grid; gap: .7rem; color: var(--oxblood); font: 400 1.35rem/1.3 var(--display); letter-spacing: 0; text-transform: none; }
+.plan-form > .button { justify-self: start; }
+.plan-form .form-message { margin: 0; }
