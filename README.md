@@ -39,7 +39,7 @@ The `assets/water-lilies-monet.jpg` background is Monet's *Water Lilies* (1906),
 
 ## Still to do
 
-- Welcome: Katie's own letter (handwritten image, text transcribed) and signature images for the note and footer.
+- Welcome: signature images for the note and footer (and the handwritten letter image, if wanted).
 - Header: pick a style to replace the cream strip.
 - Wedding Details: timeline wording; possibly an illustrated map of the day in place of the list.
 - Travel & Stay: fill in placeholders once the survey answers come in and plans are set; possibly a map.

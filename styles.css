@@ -195,3 +195,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--s
   .guest-search-form, .guest-response-card { grid-template-columns: 1fr; }
   .guest-search-form .button { justify-self: start; }
 }
+
+/* Welcome sign-off: "With love," sits right above the handwritten names */
+.closing { margin: 1.6rem 0 0; }
+.signature-close { margin-top: .2rem; }
