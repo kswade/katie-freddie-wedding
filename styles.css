@@ -132,7 +132,7 @@ h3 { margin: 0 0 .15rem; font: 400 1.3rem/1.25 var(--display); }
 .t-chi { color: var(--cherry); }
 .t-mi { color: var(--slate); }
 .schedule li:last-child { border-bottom: 0; padding-bottom: 0; }
-.schedule li div p { margin: 0; }
+.schedule .what { margin: 0; font: 400 1.22rem/1.4 var(--display); }
 
 /* Label-and-text rows */
 .notes { margin: 0; }
@@ -206,7 +206,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--s
   .big { font-size: 1.45rem; }
   .notes > div { grid-template-columns: 1fr; gap: .3rem; }
   .schedule-key, .schedule li { grid-template-columns: 5rem 5rem 1fr; column-gap: .5rem; }
-  .schedule li > div { grid-column: 1 / -1; margin-top: .3rem; }
+  .schedule .what { grid-column: 1 / -1; margin-top: .3rem; font-size: 1.12rem; }
   .t-chi, .t-mi { margin-top: 0; }
   dt { padding-top: 0; }
   .guest-search-form, .guest-response-card { grid-template-columns: 1fr; }
