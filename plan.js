@@ -50,6 +50,15 @@ const QUESTIONS = [
   },
 ];
 
+// The greeting above the form: "Hi, {household nickname}!", or the guests' first names if there's no nickname.
+function greeting(group) {
+  const firstNames = group.guests.map((guest) => guest.first_name).filter(Boolean);
+  const names = group.household_nickname
+    || (firstNames.length > 1 ? `${firstNames.slice(0, -1).join(", ")} & ${firstNames.at(-1)}` : firstNames[0])
+    || "there";
+  return `Hi, ${names}!`;
+}
+
 // Picks the one-person or the two-or-more version of a message.
 function forGroup(copy, group) {
   return Array.isArray(copy) ? copy[group.guests.length === 1 ? 0 : 1] : copy;
@@ -148,7 +157,7 @@ function openGroup(group) {
   planEditor.replaceChildren();
 
   const panel = makeElement("section", "guest-response-panel");
-  panel.append(makeElement("h2", "", group.household_nickname || group.household_last_name || "Your invitation"));
+  panel.append(makeElement("h2", "", greeting(group)));
   panel.append(makeElement("p", "plan-names", group.guests.map(displayName).join(" · ")));
 
   // Already answered: show the answers, read-only, like the RSVP.

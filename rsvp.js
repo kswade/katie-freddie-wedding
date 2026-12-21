@@ -24,6 +24,15 @@ const rsvpEditor = document.querySelector("#rsvp-editor");
 
 let currentGroups = [];
 
+// The greeting above the form: "Hi, {household nickname}!", or the guests' first names if there's no nickname.
+function greeting(group) {
+  const firstNames = group.guests.map((guest) => guest.first_name).filter(Boolean);
+  const names = group.household_nickname
+    || (firstNames.length > 1 ? `${firstNames.slice(0, -1).join(", ")} & ${firstNames.at(-1)}` : firstNames[0])
+    || "there";
+  return `Hi, ${names}!`;
+}
+
 // Picks the one-person or the two-or-more version of a message.
 function forGroup(copy, group) {
   return Array.isArray(copy) ? copy[group.guests.length === 1 ? 0 : 1] : copy;
@@ -122,7 +131,7 @@ function openGroup(group) {
   const pendingGuests = group.guests.filter((guest) => !hasSavedRsvp(guest));
   const form = makeElement("form", "guest-response-form");
   const panel = makeElement("section", "rsvp-form-panel guest-response-panel");
-  panel.append(makeElement("h2", "", group.household_nickname || group.household_last_name || "Your invitation"));
+  panel.append(makeElement("h2", "", greeting(group)));
   const intro = submittedGuests.length === group.guests.length
     ? forGroup(RSVP_COPY.allReplied, group)
     : submittedGuests.length
