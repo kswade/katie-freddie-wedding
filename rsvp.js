@@ -9,6 +9,11 @@ const RSVP_COPY = {
   saving: "Saving your responses…",
   saveError: "We couldn’t save this RSVP. If it has already been submitted, contact Katie & Freddie at katiefreddiewedding@gmail.com to request a change.",
   confirmation: "Thank you! Your RSVP is in, and we can’t wait to see you in Grand Beach.",
+  chooseButton: "This is us →",
+  replyIntro: "Please reply for each person below. The rehearsal dinner question only shows up for those invited to it.",
+  someReplied: "Some of you have already replied (those answers are below). Please reply for everyone else.",
+  allReplied: "Everyone here has already replied. If anything needs to change, just email us.",
+  submitButton: "Send our reply",
 };
 
 const searchForm = document.querySelector("#guest-search");
@@ -80,18 +85,19 @@ searchForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  searchMessage.textContent = RSVP_COPY.chooseInvitation;
   if (currentGroups.length === 1) {
+    searchMessage.textContent = "";
     openGroup(currentGroups[0]);
     return;
   }
+  searchMessage.textContent = RSVP_COPY.chooseInvitation;
 
   for (const group of currentGroups) {
     const card = makeElement("article", "household-choice");
     const heading = group.household_nickname || group.household_last_name || "Invitation";
     card.append(makeElement("h3", "", heading));
     card.append(makeElement("p", "", group.guests.map(displayName).join(" · ")));
-    const choose = makeElement("button", "text-button", "This is my invitation →");
+    const choose = makeElement("button", "text-button", RSVP_COPY.chooseButton);
     choose.type = "button";
     choose.addEventListener("click", () => openGroup(group));
     card.append(choose);
@@ -106,13 +112,12 @@ function openGroup(group) {
   const pendingGuests = group.guests.filter((guest) => !hasSavedRsvp(guest));
   const form = makeElement("form", "guest-response-form");
   const panel = makeElement("section", "rsvp-form-panel guest-response-panel");
-  panel.append(makeElement("p", "eyebrow", submittedGuests.length ? "HOUSEHOLD RESPONSES" : "REPLY FOR EACH GUEST"));
   panel.append(makeElement("h2", "", group.household_nickname || group.household_last_name || "Your invitation"));
   const intro = submittedGuests.length === group.guests.length
-    ? "These guests have already submitted their RSVP. Contact us if anything needs to change."
+    ? RSVP_COPY.allReplied
     : submittedGuests.length
-      ? "Saved responses are shown below. Please reply for the remaining guests."
-      : "Please choose a response for each guest. The rehearsal dinner question appears only for guests invited to that event.";
+      ? RSVP_COPY.someReplied
+      : RSVP_COPY.replyIntro;
   panel.append(makeElement("p", "form-intro", intro));
 
   for (const guest of group.guests) {
@@ -168,7 +173,7 @@ function openGroup(group) {
     const message = makeElement("p", "form-message");
     message.setAttribute("role", "status");
     message.setAttribute("aria-live", "polite");
-    const submit = makeElement("button", "button", "Submit RSVP →");
+    const submit = makeElement("button", "button", RSVP_COPY.submitButton);
     submit.type = "submit";
     form.append(message, submit);
     panel.append(form);

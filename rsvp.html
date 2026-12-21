@@ -3,56 +3,58 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f8f6f1" />
+    <meta name="theme-color" content="#f6efe0" />
     <meta name="description" content="RSVP for Katie and Freddie's wedding." />
-    <title>Katie &amp; Freddie — RSVP</title>
+    <title>RSVP · Katie &amp; Freddie</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261221-five-pages" />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261221-letter" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand-mark" href="index.html" aria-label="Katie and Freddie, home"><img src="assets/grand_beach_arch_transparent.png" alt="Sketch of the wedding arch at Grand Beach" /></a>
-      <nav aria-label="Main navigation">
-        <a href="index.html">Welcome</a>
-        <a href="wedding-day.html">The Wedding Day</a>
-        <a href="travel-accommodations.html">Travel &amp; Stay</a>
-        <a href="gifts.html">Gifts</a>
-        <a class="nav-rsvp active" aria-current="page" href="rsvp.html">RSVP</a>
-      </nav>
-    </header>
+    <div class="sheet">
+      <header class="masthead">
+        <a class="arch" href="index.html" aria-label="Katie and Freddie, home"><img src="assets/grand_beach_arch_transparent.png" alt="" /></a>
+        <p class="names"><a href="index.html">Katie <span>&amp;</span> Freddie</a></p>
+        <nav aria-label="Main navigation"><ul>
+          <li><a href="index.html">Welcome</a></li>
+          <li><a href="wedding-day.html">The Wedding Day</a></li>
+          <li><a href="travel-accommodations.html">Travel &amp; Stay</a></li>
+          <li><a href="gifts.html">Gifts</a></li>
+          <li><a href="rsvp.html" aria-current="page">RSVP</a></li>
+        </ul></nav>
+      </header>
 
-    <!-- COPY: page text is between <main> and </main>. The messages the form shows while you use it
-         (searching, "we couldn't find you", confirmation) are at the top of rsvp.js, in RSVP_COPY.
-         Keep the id="..." attributes as they are: the RSVP form needs them. -->
-    <main>
-      <section class="page-hero rsvp-hero">
-        <p class="eyebrow">KINDLY REPLY BY [DATE]</p>
-        <h1>Will you<br /><span>join us?</span></h1>
-        <p class="page-lede">Type your first and last name to find your invitation, then reply for everyone on it. The names on your invitation are exactly who we’ve invited.</p>
-      </section>
-      <section class="rsvp-app" aria-labelledby="rsvp-form-heading">
-        <div class="rsvp-form-panel">
-          <p class="eyebrow">YOUR INVITATION</p>
-          <h2 id="rsvp-form-heading">Find your invitation</h2>
+      <!-- COPY: everything between <main> and </main> is the page's text. Change the words; leave the tags around them. -->
+      <main>
+        <!-- The messages the form shows while it's used are at the top of rsvp.js, in RSVP_COPY.
+             Keep every id="..." as it is: the form needs them. -->
+        <h1>RSVP</h1>
+
+        <p class="dateline dateline-center">Kindly reply by [DATE]</p>
+
+        <p>Type your name as it’s written on your invitation and we’ll find it, then reply for everyone on it. The names on your invitation are exactly who we’ve invited.</p>
+
+        <section class="rsvp-app" aria-labelledby="rsvp-form-heading">
+          <h2 id="rsvp-form-heading" class="visually-hidden">Find your invitation</h2>
           <form id="guest-search" class="guest-search-form">
             <label>First name <input name="first_name" autocomplete="given-name" required maxlength="100" /></label>
             <label>Last name <input name="last_name" autocomplete="family-name" required maxlength="100" /></label>
-            <button class="button" type="submit">Find invitation <span aria-hidden="true">→</span></button>
+            <button class="button" type="submit">Find us</button>
           </form>
           <p class="form-message" id="search-message" role="status" aria-live="polite"></p>
-        </div>
-        <div id="household-results" class="household-results" aria-live="polite"></div>
-        <div id="rsvp-editor" class="rsvp-editor"></div>
-      </section>
-      <section class="rsvp-help">
-        <p class="eyebrow">A QUICK NOTE</p>
-        <h2>Questions about your RSVP?</h2>
-        <p>Email us at <a href="mailto:katiefreddiewedding@gmail.com">katiefreddiewedding@gmail.com</a> and we’ll sort it out.</p>
-      </section>
-    </main>
-    <footer><span>Katie &amp; Freddie</span><a href="index.html">Welcome →</a></footer>
-    <script type="module" src="rsvp.js?v=20261221-five-pages"></script>
+          <div id="household-results" class="household-results" aria-live="polite"></div>
+          <div id="rsvp-editor" class="rsvp-editor"></div>
+        </section>
+
+        <p class="postscript">P.S. Questions, or need to change a reply? Email us at <a href="mailto:katiefreddiewedding@gmail.com">katiefreddiewedding@gmail.com</a>.</p>
+      </main>
+
+      <footer>
+        <p class="fleuron" aria-hidden="true">❦</p>
+        <p>Saturday, September 25, 2027 · Grand Beach, Michigan</p>
+      </footer>
+    </div>
+    <script type="module" src="rsvp.js?v=20261221-letter"></script>
   </body>
 </html>
