@@ -48,7 +48,6 @@ const QUESTIONS = [
     onlyIfComing: true,
   },
 ];
-const NOTES_QUESTION = "Anything else we should know?";
 
 const searchForm = document.querySelector("#guest-search");
 const searchMessage = document.querySelector("#search-message");
@@ -170,16 +169,6 @@ function openGroup(group) {
     if (q.onlyIfComing) followUps.push(fieldset);
   }
 
-  const notesLabel = makeElement("label", "plan-notes", NOTES_QUESTION);
-  const notes = document.createElement("textarea");
-  notes.name = "notes";
-  notes.rows = 3;
-  notes.maxLength = 1000;
-  notes.placeholder = "Optional";
-  notes.value = saved.notes ?? "";
-  notesLabel.append(notes);
-  form.append(notesLabel);
-
   // The overnight and bus questions only matter for people who might come.
   function updateFollowUps() {
     const attending = form.querySelector('[name="attending"]:checked')?.value;
@@ -218,7 +207,7 @@ function openGroup(group) {
       p_attending: attending,
       p_stay_overnight: attending === "no" ? null : value("stay_overnight"),
       p_coach_bus: attending === "no" ? null : value("coach_bus"),
-      p_notes: notes.value.trim() || null,
+      p_notes: null,
     });
 
     submit.disabled = false;
