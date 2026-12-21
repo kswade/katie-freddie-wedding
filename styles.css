@@ -116,8 +116,7 @@ h3 { margin: 0 0 .15rem; font: 400 1.3rem/1.25 var(--display); }
 .tz-michigan { width: 1.7rem; height: 1.7rem; color: var(--slate); }
 
 /* The Wedding Day */
-.day-tz { grid-column: 1 / 5; grid-row: 1; margin-top: 3rem; }
-.day-schedule { grid-column: 5 / 13; grid-row: 1; }
+.day-schedule { grid-column: 3 / 11; }
 
 /* Good to Know */
 .know-weather { grid-column: 1 / 7; grid-row: 1; }
@@ -125,18 +124,15 @@ h3 { margin: 0 0 .15rem; font: 400 1.3rem/1.25 var(--display); }
 .know-ride { grid-column: 2 / 6; grid-row: 2; }
 .know-food { grid-column: 6 / 10; grid-row: 2; margin-top: 3rem; }
 .know-gifts { grid-column: 4 / 12; grid-row: 3; }
+.tzline { margin: 0 0 1.6rem; padding-bottom: 1rem; border-bottom: 1px solid var(--oxblood); font: 500 .72rem/1.6 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
+.tzline strong { color: var(--cherry); }
 .schedule { list-style: none; margin: 0; padding: 0; }
-.schedule-key, .schedule li { display: grid; grid-template-columns: 5.2rem 5.2rem 1fr; column-gap: .8rem; }
-.schedule-key { padding-bottom: .9rem; border-bottom: 1px solid var(--oxblood); }
-.schedule-key span { display: grid; justify-items: start; gap: .35rem; font: 500 .68rem var(--label); letter-spacing: .14em; text-transform: uppercase; }
-.schedule-key span:first-child { color: var(--cherry); }
-.schedule-key span:last-child { color: var(--slate); }
-.schedule li { padding: 1.05rem 0; border-bottom: 1px solid rgba(59, 13, 18, .18); }
-.t-chi, .t-mi { margin: .35rem 0 0; font: 500 .8rem var(--label); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
-.t-chi { color: var(--cherry); }
-.t-mi { color: var(--slate); }
-.schedule li:last-child { border-bottom: 0; padding-bottom: 0; }
-.schedule .what { margin: 0; font: 400 1.22rem/1.4 var(--display); }
+.schedule li { display: grid; grid-template-columns: 7rem 1fr; gap: 1.2rem; align-items: baseline; padding: .85rem 0; }
+.schedule .tm { display: grid; margin: 0; }
+.schedule .mi { font: 400 1.35rem/1.2 var(--display); color: var(--oxblood); }
+.schedule .chi { white-space: nowrap; font: 500 .66rem var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--cherry); }
+.schedule .ev { margin: 0; font: 400 1.7rem/1.25 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.schedule .ev em { margin-left: .3rem; font: italic 400 1.15rem var(--text); letter-spacing: 0; text-transform: none; color: var(--plum); }
 
 /* Label-and-text rows */
 .notes { margin: 0; }
@@ -210,9 +206,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--s
   h2 { font-size: 1.8rem; }
   .big { font-size: 1.45rem; }
   .notes > div { grid-template-columns: 1fr; gap: .3rem; }
-  .schedule-key, .schedule li { grid-template-columns: 5rem 5rem 1fr; column-gap: .5rem; }
-  .schedule .what { grid-column: 1 / -1; margin-top: .3rem; font-size: 1.12rem; }
-  .t-chi, .t-mi { margin-top: 0; }
+  .schedule li { grid-template-columns: 5.6rem 1fr; gap: .8rem; }
+  .schedule .ev { font-size: 1.3rem; }
+  .schedule .ev em { display: block; margin: 0; font-size: 1rem; }
   dt { padding-top: 0; }
   .guest-search-form, .guest-response-card { grid-template-columns: 1fr; }
   .guest-search-form .button { justify-self: start; }
