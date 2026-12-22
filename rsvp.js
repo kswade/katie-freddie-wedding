@@ -9,7 +9,10 @@ const RSVP_COPY = {
   chooseInvitation: "Select your invitation to continue.",
   saving: "Saving your responses…",
   saveError: "We couldn’t save this RSVP. If it has already been submitted, contact Katie & Freddie at katiefreddiewedding@gmail.com to request a change.",
-  confirmation: "Thank you! Your RSVP is in, and we can’t wait to see you in Grand Beach.",
+  // After a reply is sent, one of these shows, depending on the wedding answers just sent:
+  confirmationAllComing: "Thank you! Your RSVP is in, and we can’t wait to see you in Grand Beach.",
+  confirmationNoneComing: "Thanks for letting us know. We’ll miss you, and we hope to celebrate with you soon!",
+  confirmationSomeComing: "Thank you! Your RSVP is in. We’ll miss those who can’t make it, and we can’t wait to see everyone else in Grand Beach.",
   chooseButton: ["This is me →", "This is us →"],
   replyIntro: ["Please reply below.", "Please reply for each person below. The rehearsal dinner question only shows up for those invited to it."],
   someReplied: "Some of you have already replied (those answers are below). Please reply for everyone else.",
@@ -229,7 +232,12 @@ function openGroup(group) {
         return;
       }
 
-      message.textContent = RSVP_COPY.confirmation;
+      const coming = answers.filter((answer) => answer.wedding_rsvp).length;
+      message.textContent = coming === answers.length
+        ? RSVP_COPY.confirmationAllComing
+        : coming === 0
+          ? RSVP_COPY.confirmationNoneComing
+          : RSVP_COPY.confirmationSomeComing;
       submit.textContent = "RSVP submitted ✓";
       form.querySelectorAll("input, select, textarea, button").forEach((control) => { control.disabled = true; });
     });
