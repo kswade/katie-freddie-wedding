@@ -3,7 +3,7 @@
 A small static wedding website designed for GitHub Pages. The site has five pages, following the wedding website content plan:
 
 - `index.html`: Welcome (thank-you note and home-movie clip)
-- `wedding-day.html`: Wedding Details (Saturday's schedule in Chicago and Michigan time)
+- `wedding-day.html`: Schedule (Saturday's schedule in Eastern and Central time)
 - `travel-accommodations.html`: Travel & Stay (the drive, parking, bus, hotel, Airbnb and Vrbo)
 - `good-to-know.html`: Good to Know (weather, what to wear, rides, food and gifts)
 - `gifts.html`: forwards old links to Good to Know
@@ -41,7 +41,7 @@ The `assets/water-lilies-monet.jpg` background is Monet's *Water Lilies* (1906),
 
 - Welcome: signature images for the note and footer (and the handwritten letter image, if wanted).
 - Header: pick a style to replace the cream strip.
-- Wedding Details: possibly an illustrated map of the day in place of the list.
+- Schedule: possibly an illustrated map of the day in place of the list.
 - Travel & Stay: fill in the hotel booking link once it's set; possibly a map.
 - Good to Know: final wording, including the gifts note.
 - RSVP: the reply-by date.
