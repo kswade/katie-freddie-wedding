@@ -61,7 +61,7 @@ The `assets/water-lilies-monet.jpg` background is Monet's *Water Lilies* (1906),
      drop table if exists public.plan_survey;
      ```
    - Test the RSVP end to end on the live site once (look up a real household and submit), then clear it at cutover.
-7. **Optional**: header style, a map, the "Find us" button wording.
+7. **Optional**: header style, a map.
 
 ## Cutover checklist
 
