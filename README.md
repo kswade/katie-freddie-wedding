@@ -39,10 +39,30 @@ The `assets/water-lilies-monet.jpg` background is Monet's *Water Lilies* (1906),
 
 ## Still to do
 
-- Welcome: signature images for the note and footer (and the handwritten letter image, if wanted).
-- Header: pick a style to replace the cream strip.
+- Header: pick a style to replace the cream strip (optional).
 - Schedule: possibly an illustrated map of the day in place of the list.
-- Travel & Stay: fill in the hotel booking link once it's set; possibly a map.
-- Good to Know: final wording, including the gifts note.
-- RSVP: the reply-by date.
-- Before launch: clear test replies with `delete from public.rsvp;` (leave `guests` alone).
+- Travel & Stay: possibly a map.
+
+## Cutover checklist
+
+Do these together on cutover day, before the save-the-dates reach mailboxes (the site link will be on the card).
+
+1. **Database**
+   - Finalize `guests` and `households` (names exactly as they'll appear on the invitations, `rehearsal_invite` set, household nicknames filled in).
+   - Clear test replies in the Supabase SQL Editor with `delete from public.rsvp;`. Leave `guests` and `households` alone.
+2. **Domain**
+   - Buy it on Namecheap (a one-year registration bought now lasts past the wedding) and turn off Auto-Renew. Skip the add-ons at checkout; keep the free domain privacy on.
+   - In Namecheap under Domain List → Manage → Advanced DNS, remove any default parking records and add:
+     - A `@` → 185.199.108.153
+     - A `@` → 185.199.109.153
+     - A `@` → 185.199.110.153
+     - A `@` → 185.199.111.153
+     - CNAME `www` → `kswade.github.io`
+   - Add a `CNAME` file to the repo containing just the domain (or set it in the repo's Settings → Pages → Custom domain, which commits that file).
+   - In Settings → Pages, tick **Enforce HTTPS** once GitHub finishes checking the DNS.
+   - In the GitHub account's Settings → Pages, add and verify the domain (one TXT record at Namecheap).
+3. **RSVP**: hide it until invitations go out. Remove the RSVP tab from the menu, point the Good to Know next button somewhere else, reword the Food line ("when you RSVP"), and replace the RSVP page with an "RSVPs open with your invitation" note. Nothing in Supabase changes, so bringing it back is just undoing this.
+4. **Placeholders**
+   - Travel & Stay: The Neighborhood Hotel booking link (the `BOOKING LINK` comment in `travel-accommodations.html`).
+   - Travel & Stay: the shuttle hotel (currently 4411 Inn & Suites; if it's the Fairfield, swap the shuttle box and both hotel notes) and the Fairfield's own link (currently a map search). If the shuttle hotel is 4411, it's in Michigan City, Indiana, on Central time, so give shuttle times with a time zone.
+   - RSVP: the reply-by date ("Kindly reply by [DATE]"), if it's known by then.
