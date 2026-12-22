@@ -13,6 +13,9 @@ const RSVP_COPY = {
   confirmationAllComing: "Thank you! Your RSVP is in, and we can’t wait to see you in Grand Beach.",
   confirmationNoneComing: "Thanks for letting us know. We’ll miss you, and we hope to celebrate with you soon!",
   confirmationSomeComing: "Thank you! Your RSVP is in. We’ll miss those who can’t make it, and we can’t wait to see everyone else in Grand Beach.",
+  // The page shown once a reply is sent: its heading, and the line under the answers.
+  doneHeading: "You’re all set!",
+  doneNote: "You can close this page now. If anything changes, email us at ",
   chooseButton: ["This is me →", "This is us →"],
   replyIntro: ["Please reply below.", "Please reply for each person below. The rehearsal dinner question only shows up for those invited to it."],
   someReplied: "Some of you have already replied (those answers are below). Please reply for everyone else.",
@@ -190,7 +193,6 @@ function openGroup(group) {
     fields.append(weddingLabel, dietaryLabel);
     guestCard.append(legend, fields);
     form.append(guestCard);
-    pendingGuests.push(guest);
   }
 
   if (pendingGuests.length) {
@@ -232,14 +234,7 @@ function openGroup(group) {
         return;
       }
 
-      const coming = answers.filter((answer) => answer.wedding_rsvp).length;
-      message.textContent = coming === answers.length
-        ? RSVP_COPY.confirmationAllComing
-        : coming === 0
-          ? RSVP_COPY.confirmationNoneComing
-          : RSVP_COPY.confirmationSomeComing;
-      submit.textContent = "RSVP submitted ✓";
-      form.querySelectorAll("input, select, textarea, button").forEach((control) => { control.disabled = true; });
+      showDone(pendingGuests, answers);
     });
   }
 
@@ -251,6 +246,53 @@ function attendanceLabel(value) {
   if (value === true) return "Attending";
   if (value === false) return "Unable to attend";
   return "No response";
+}
+
+// Once a reply is sent: clear the search and the form, and show a thank-you with the answers just sent.
+function showDone(guests, answers) {
+  const coming = answers.filter((answer) => answer.wedding_rsvp).length;
+  const thanks = coming === answers.length
+    ? RSVP_COPY.confirmationAllComing
+    : coming === 0
+      ? RSVP_COPY.confirmationNoneComing
+      : RSVP_COPY.confirmationSomeComing;
+
+  const app = rsvpEditor.closest(".rsvp-app");
+  for (const child of app.children) {
+    if (child !== rsvpEditor) child.hidden = true;
+  }
+  // The "Questions?" box repeats the email line below the answers, so hide it too.
+  const help = document.querySelector(".rsvp-help");
+  if (help) help.hidden = true;
+
+  const panel = makeElement("section", "rsvp-form-panel rsvp-done");
+  const heading = makeElement("h2", "", RSVP_COPY.doneHeading);
+  heading.tabIndex = -1;
+  const message = makeElement("p", "big", thanks);
+  message.setAttribute("role", "status");
+  panel.append(heading, message);
+
+  guests.forEach((guest, index) => {
+    const answer = answers[index];
+    const card = makeElement("article", "guest-response-card submitted-guest-card");
+    card.append(makeElement("h3", "", displayName(guest)));
+    if (guest.rehearsal_invite) {
+      appendResponseSummary(card, "Rehearsal dinner", attendanceLabel(answer.rehearsal_rsvp));
+    }
+    appendResponseSummary(card, "Wedding celebration", attendanceLabel(answer.wedding_rsvp));
+    appendResponseSummary(card, "Dietary restrictions", answer.dietary_restriction || "None provided");
+    panel.append(card);
+  });
+
+  const note = makeElement("p", "done-note", RSVP_COPY.doneNote);
+  const link = makeElement("a", "", "katiefreddiewedding@gmail.com");
+  link.href = "mailto:katiefreddiewedding@gmail.com";
+  note.append(link, document.createTextNode("."));
+  panel.append(note);
+
+  rsvpEditor.replaceChildren(panel);
+  app.scrollIntoView({ behavior: "smooth", block: "start" });
+  heading.focus({ preventScroll: true });
 }
 
 function appendResponseSummary(container, label, value) {

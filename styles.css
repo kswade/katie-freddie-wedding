@@ -185,6 +185,10 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--s
 .guest-response-form > .button { justify-self: start; margin-top: 1rem; }
 .submitted-guest-card { display: block; }
 .submitted-guest-card h3 { margin-bottom: .35rem; }
+.rsvp-app [hidden], .rsvp-help[hidden] { display: none !important; }
+.rsvp-done h2 { margin-top: 0; }
+.rsvp-done h2:focus { outline: none; }
+.rsvp-done .done-note { margin: 1.6rem 0 0; }
 .submitted-response-line { margin: 0; }
 .submitted-response-line strong { font: 500 .72rem var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--cherry); }
 .submitted-note { margin: .7rem 0 0; font-style: italic; font-size: 1rem; }
