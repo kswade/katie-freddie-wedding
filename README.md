@@ -43,6 +43,26 @@ The `assets/water-lilies-monet.jpg` background is Monet's *Water Lilies* (1906),
 - Schedule: possibly an illustrated map of the day in place of the list.
 - Travel & Stay: possibly a map.
 
+## Before the save-the-dates
+
+1. **Arch sketch**: replace the placeholder `assets/grand_beach_arch_transparent.png` (the header) with the final sketch. The favicons (`assets/favicon-32.png`, `assets/icon-512.png`, `assets/apple-touch-icon.png`, `favicon.ico`) are made from it, so redo those too.
+2. **Welcome letter**: replace the placeholder `assets/welcome-letter.png` with the final scan (both signatures and the P.S.), and update the hidden transcript under it in `index.html` to match. Check the spelling of "Lockies'".
+3. **Accommodations and shuttle**
+   - Hear back from 4411 Inn & Suites (reply drafted in Gmail) and the Fairfield (call for a group-sales email; inquiry drafted in Gmail).
+   - Choose the shuttle hotel, and get shuttle times.
+   - Get the booking links: The Neighborhood Hotel block, and whichever other hotel has a block.
+4. **Guest list and addresses**: finalize every guest and household. Names must match the invitations exactly (the RSVP lookup is exact-name). Mailing addresses can go in the `households` table: the RSVP lookup returns only the columns it names, so new columns aren't shown to guests.
+5. **Domain**: buy it before the save-the-dates are printed, if the card will show the site's address (steps under Cutover checklist).
+6. **Supabase**
+   - If `setup-plan-survey.sql` was ever run, drop the survey's leftovers:
+     ```sql
+     drop function if exists public.submit_plan_survey(text, text, bigint, bigint, text, text, text, text);
+     drop function if exists public.lookup_plan_survey(text, text);
+     drop table if exists public.plan_survey;
+     ```
+   - Test the RSVP end to end on the live site once (look up a real household and submit), then clear it at cutover.
+7. **Optional**: header style, a map, the "Find us" button wording.
+
 ## Cutover checklist
 
 Do these together on cutover day, before the save-the-dates reach mailboxes (the site link will be on the card).
